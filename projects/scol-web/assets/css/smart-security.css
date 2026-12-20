@@ -60,3 +60,50 @@
 .security-page a:focus-visible,.security-page button:focus-visible {outline:3px solid #89aaf6;outline-offset:4px}
 @media(max-width:767px){.security-page .security-hero{min-height:610px;padding:115px 0 70px;background-position:63% center}.security-page .security-hero::before{background:linear-gradient(90deg,rgba(9,17,33,.92),rgba(13,24,43,.58))}.security-page .security-hero h1{font-size:3rem}.security-page .security-section{padding:52px 0}.security-page .security-band .row > div{border:0;justify-content:flex-start;font-size:14px}.security-page .quote-panel{padding:22px}.security-page .hero-actions a{font-size:14px}.security-page .security-hero p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.security-page .service-block{transition:none}}
+
+/* Customer situations and guided assessment; shared site styles remain unchanged. */
+.security-page .customer-situation {padding:25px 26px;border:1px solid #dce4f0;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:flex-start}
+.security-page .customer-situation h3 {line-height:1.25}
+.security-page .customer-situation a {margin-top:auto}
+.security-page .assessment-section {background:#f1f5fb;scroll-margin-top:84px}
+.security-page .assessment-time {display:inline-flex;align-items:center;gap:8px;color:#394157;font-size:14px}
+.security-page .assessment-shell {border:1px solid #dce4f0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px #2528400b}
+.security-page .assessment-aside {padding:38px;background:#252840;color:#fff}
+.security-page .assessment-aside > i {font-size:38px;color:#adc5f8;display:block;margin-bottom:20px}
+.security-page .assessment-aside h3 {color:#fff;font-size:27px;line-height:1.2}
+.security-page .assessment-aside p,.security-page .assessment-aside li {color:#d9e1ef;line-height:1.55}
+.security-page .assessment-aside ul {padding-left:20px;margin:22px 0}
+.security-page .assessment-aside li {padding:4px 0}
+.security-page .assessment-aside .assessment-aside-note {border-top:1px solid #626b83;padding-top:18px;font-size:13px;margin-bottom:0}
+.security-page .assessment-main {padding:34px 38px;min-width:0}
+.security-page .assessment-main [hidden] {display:none!important}
+.security-page .assessment-progress {display:flex;align-items:center;gap:14px;margin-bottom:26px;color:#074eb9;font-size:13px;font-weight:700}
+.security-page .assessment-progress progress {height:8px;flex:1;min-width:50px;border:0;border-radius:10px;overflow:hidden;accent-color:#074eb9;background:#e5eaf2}
+.security-page .assessment-progress progress::-webkit-progress-bar {background:#e5eaf2}
+.security-page .assessment-progress progress::-webkit-progress-value {background:#074eb9}
+.security-page .assessment-step {border:0;padding:0;margin:0;min-width:0}
+.security-page .assessment-step legend {font-size:25px;font-weight:700;line-height:1.2;color:#252840;margin-bottom:18px}
+.security-page .assessment-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.security-page .assessment-choice {display:flex;align-items:flex-start;gap:10px;padding:15px;border:1px solid #c9d4e5;border-radius:9px;cursor:pointer;line-height:1.35;margin:0;color:#252840;background:#fff}
+.security-page .assessment-choice:hover {border-color:#074eb9}
+.security-page .assessment-choice:has(input:checked) {border-color:#074eb9;background:#edf4ff;box-shadow:inset 0 0 0 1px #074eb9}
+.security-page .assessment-choice input {appearance:auto;-webkit-appearance:auto;accent-color:#074eb9;width:17px;height:17px;min-width:17px;margin:3px 0 0;padding:0;position:static;opacity:1;display:block;cursor:pointer}
+.security-page .assessment-choice:focus-within {outline:2px solid #074eb9;outline-offset:2px}
+.security-page .assessment-choice strong {display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+.security-page .assessment-choice small {display:block;font-size:13px;color:#5e6475}
+.security-page .assessment-help {font-size:13px;line-height:1.5;margin-bottom:14px;color:#5e6475}
+.security-page .assessment-error {color:#a52626;font-size:14px;margin:12px 0 0}
+.security-page .assessment-actions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.security-page .assessment-actions .btn {margin-left:auto;white-space:normal;text-align:center}
+.security-page .assessment-back {border:0;background:transparent;padding:8px 0;color:#074eb9;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.security-page .assessment-reset {margin-top:10px}
+.security-page .assessment-result-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.security-page .assessment-result-grid > div {padding:18px;border:1px solid #dce4f0;border-radius:9px;background:#f8faff}
+.security-page .assessment-result-grid h4 {font-size:17px;line-height:1.4;font-weight:700;color:#252840;margin:0 0 10px}
+.security-page .assessment-result-grid h4 i {color:#074eb9}
+.security-page .assessment-result-grid ul {padding-left:18px;margin:0;color:#394157;font-size:14px;line-height:1.5}
+.security-page .assessment-result-grid li+li {margin-top:6px}
+.security-page .assessment-result-grid .assessment-checklist {grid-column:1/-1}
+.security-page .assessment-result-grid .assessment-duration {font-size:21px;color:#074eb9;font-weight:700;line-height:1.2;margin:0 0 10px}
+.security-page .assessment-result-grid .assessment-help {margin:0}
+@media(max-width:767px){.security-page .assessment-main,.security-page .assessment-aside{padding:25px 20px}.security-page .assessment-options,.security-page .assessment-result-grid{grid-template-columns:1fr}.security-page .assessment-step legend{font-size:22px}.security-page .assessment-actions .btn{margin-left:0}.security-page .assessment-aside > i{font-size:30px;margin-bottom:12px}}
