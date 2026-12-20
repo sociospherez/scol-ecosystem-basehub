@@ -20,7 +20,10 @@
             <link rel="stylesheet" href="assets/css/style.css"/>
             <link rel="stylesheet" href="assets/css/responsive.css"/>
             <link rel="stylesheet" href="assets/css/it-business.css" />
-        </head>
+            <link rel="stylesheet" href="assets/css/buttons.css"/>
+        <link rel="stylesheet" href="assets/css/appearance.css">
+    <script src="assets/js/appearance.js"></script>
+</head>
         <body data-mobile-nav-style="full-screen-menu" data-mobile-nav-bg-color="#252840">
             <!-- start header -->
             <header>
@@ -28,13 +31,13 @@
                 <nav class="navbar navbar-expand-lg header-transparent bg-transparent header-reverse glass-effect" data-header-hover="light">
                     <div class="container-fluid">
                         <div class="col-auto col-xxl-3 col-lg-2 me-lg-0 me-auto">
-                            <a class="navbar-brand" href="index.html">
+                            <a class="navbar-brand" href="index.html" aria-label="Solutions Callout home">
                                 <img src="assets/images/Scol-business-logo-white@2x.png" data-at2x="assets/images/Scol-business-logo-white@2x.png" alt="" class="default-logo">
                                 <img src="assets/images/Scol-business-logo-dark@2x.png" data-at2x="assets/images/Scol-business-logo-dark@2x.png" alt="" class="alt-logo">
                                 <img src="assets/images/Scol-business-logo-dark@2x.png" data-at2x="assets/images/Scol-business-logo-dark@2x.png" alt="" class="mobile-logo">
                             </a>
                         </div>
-                        <div class="col-auto col-xxl-6 col-lg-8 menu-order position-static">
+                        <div class="col-auto flex-lg-grow-1 menu-order position-static">
                             <button class="navbar-toggler float-start" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
                                 <span class="navbar-toggler-line"></span>
                                 <span class="navbar-toggler-line"></span>
@@ -63,9 +66,14 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="col-auto col-xxl-3 col-lg-2 text-end d-none d-sm-flex">
-                            <div class="header-icon">
-                                <div class="header-button"><a href="#" class="btn btn-large btn-transparent-white-light btn-rounded text-transform-none border-1">Start a project<i class="fa-solid fa-arrow-right"></i></a></div>
+                        <div class="col-auto d-flex align-items-center justify-content-end enquiry-slot">
+                            <div class="d-flex gap-2 align-items-center">
+                                <label class="appearance" title="Choose light, dark or automatic theme">
+                    <i class="bi bi-circle-half" aria-hidden="true"></i>
+                    <select aria-label="Colour theme"><option value="auto">Auto · local time</option><option value="light">Light</option><option value="dark">Dark</option></select>
+                </label>
+                <a href="index.html#assessment" class="quick-check" aria-label="Take the 1-minute security check"><i class="bi bi-stopwatch" aria-hidden="true"></i>1-min check</a>
+                <a href="index.html#quote" class="scol-enquiries" aria-label="Enquiries"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Enquiries</span></a>
                             </div>
                         </div>
                     </div>
@@ -96,13 +104,13 @@
                             <span class="ps-25px pe-25px pt-5px pb-5px mb-25px text-uppercase text-white fs-12 ls-1px fw-600 border-radius-100px bg-gradient-dark-gray-transparent d-flex w-70 sm-w-100"><i class="bi bi-megaphone text-white icon-small me-10px"></i>Grow your business with us</span>
                             <h1 class="text-white fw-600 ls-minus-2px mb-25px">Privacy policy Information</h1>
                             <div><p class="fw-300 fs-18 w-85 sm-w-95 text-white opacity-6">Data is used to improve our service. Including but not limited to, inquiries, services requested and for analytical purposes.</p></div>
-                            <a href="#" class="btn btn-extra-large btn-switch-text bg-gradient-tan-geraldine btn-rounded border-0 ls-0px mt-15px">
+                            <a href="index.html#services" class="btn btn-extra-large btn-switch-text scol-action border-0 ls-0px mt-15px">
                                 <span>
-                                    <span class="btn-double-text" data-text="Start Innovating">Explore Services</span>
+                                    <span class="btn-double-text" data-text="Explore Services">Explore Services</span>
                                     <span><i class="fa-solid fa-search fa-beat fa-lg"></i></span>
                                 </span>
                             </a>
-                            <a href="#" class="btn btn-extra-large btn-switch-text btn-transparent-white-light btn-rounded border-2 ls-0px mt-15px">
+                            <a href="index.html#quote" class="btn btn-extra-large btn-switch-text scol-outline border-2 ls-0px mt-15px">
                                 <span>
                                     <span class=" btn-double-text btn.btn-switch-text:hover" data-text="Contact us">Contact us</span>
                                     <span><i class="fa-solid fa-phone fa-beat fa-lg"></i></span>
@@ -132,7 +140,7 @@
                                 </ol>
 
                                 <h8 class="fw-500 d-inline-block text-dark-gray mb-15px">Usage Data</h8>
-                                <p class="text-medium-gray mx-auto">We are committed to ensuring that your information is secure and maintained in confidentiality.<br>Your personal data will be used to provide and improve our service to you, including but not limited to, communication regarding your inquiries, services requested, and for internal analytical purposes. We may use the information such as email, name, and IP/originating address for marketing and security logging purposes.</p>
+                                <p class="text-medium-gray mx-auto">We are committed to ensuring that your information is secure and maintained in confidentiality.<br>Your personal data will be used to provide and improve our service to you, including but not limited to, communication regarding your inquiries, services requested, and for internal analytical purposes. We store your contact details, property information and any assessment summary you include to respond to your enquiry. We do not sell personal information. Choosing WhatsApp passes your message details to WhatsApp when it opens. Newsletter subscriptions are separate. We record your email address and signup time when you subscribe. To unsubscribe, email info@solutionscallout.co.uk with the subject Unsubscribe.</p>
                                 <p class="text-medium-gray mx-auto">This allows us to better understand how our visitors use the website and to protect our service against unauthorized access. If you require more information on how we process, use, and store this data, please contact us at <a class="text-base-color" href="mailto:info@solutionscallout.co.uk"> info@solutionscallout.co.uk </a> for a more detailed procedure description.</p>
 
 
@@ -166,10 +174,10 @@
                     <div class="row justify-content-center pt-5 sm-pt-40px">
                         <!-- start footer column -->
                         <div class="col-6 col-xl-3 col-lg-12 col-sm-6 last-paragraph-no-margin text-xl-start text-lg-center order-sm-1 lg-mb-50px sm-mb-30px">
-                            <a href="#" class="footer-logo mb-15px d-inline-block">
+                            <a href="index.html" aria-label="Solutions Callout home" class="footer-logo mb-15px d-inline-block">
                                 <img src="assets/images/Scol-business-logo-dark@2x.png" data-at2x="assets/images/Scol-business-logo-dark@2x.png" alt="">
                             </a>
-                            <p class="lh-28 w-90 xl-w-100 mx-lg-auto mx-xl-0">Gearing your company through an innovative strategy.</p>
+                            <p class="lh-28 w-90 xl-w-100 mx-lg-auto mx-xl-0">Smart security and connectivity for homes and businesses.</p>
                             <div class="elements-social social-icon-style-02 mt-15px">
                                 <ul class="medium-icon dark">
 
@@ -182,11 +190,11 @@
                         <div class="col-6 col-xl-2 col-lg-3 col-sm-4 xs-mb-30px order-sm-3 order-lg-2">
                             <span class="fw-600 d-inline-block text-dark-gray mb-5px">Company</span>
                             <ul>
-                                <li><a href="#">Who we are</a></li>
-                                <li><a href="#">Our services</a><div class="bg-dark-gray fw-600 text-white lh-22 text-uppercase border-radius-30px ps-10px pe-10px fs-10 ms-10px d-inline-block align-middle">Hot</div></li>
-                                <li><a href="#">Our clients</a></li>
-                                <li><a href="#">Contact us</a></li>
-                                <li><a href="/PrivacyPo.html" target="_blank">Privacy policy</a></li>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="index.html#assessment">Security check</a></li>
+                                <li><a href="partnership.html">Our Collaborations</a></li>
+                                <li><a href="index.html#quote">Enquiries</a></li>
+                                <li><a href="PrivacyPo.html">Privacy policy</a></li>
                             </ul>
                         </div>
                         <!-- end footer column -->
@@ -194,10 +202,10 @@
                         <div class="col-6 col-xl-2 col-lg-3 col-md-5 col-sm-4 xs-mb-30px order-sm-4 order-lg-3">
                             <span class="fw-600 d-inline-block text-dark-gray mb-5px">Services</span>
                             <ul>
-                                <li><a href="#">Planning</a></li>
-                                <li><a href="#">Research</a></li>
-                                <li><a href="#">Consulting</a></li>
-                                <li><a href="#">Analysis</a></li>
+                                <li><a href="index.html#service-cctv">CCTV &amp; Surveillance</a></li>
+                                <li><a href="index.html#service-network">Networking &amp; Connectivity</a></li>
+                                <li><a href="index.html#service-smart">Smart Property Technology</a></li>
+                                <li><a href="index.html#service-support">Maintenance &amp; Support</a></li>
                             </ul>
                         </div>
                         <!-- end footer column -->
@@ -205,23 +213,21 @@
                         <div class="col-6 col-xl-2 col-lg-3 col-md-3 col-sm-4 xs-mb-30px order-sm-5 order-lg-4">
                             <span class="fw-600 d-inline-block text-dark-gray mb-5px">Need help?</span>
                             <span>Call us directly?</span>
-                            <span class="d-inline-block mb-10px"><a class="text-dark-gray fw-600" href="tel:7404240893">(+44) 7404 240 893</a></span>
+                            <span class="d-inline-block mb-10px"><a class="text-dark-gray fw-600" href="tel:+447404240893">(+44) 7404 240 893</a></span>
                             <span>Need support?</span>
                             <a href="mailto:info@solutionscallout.co.uk" class="text-dark-gray fw-600">info@solutionscallout.co.uk</a>
                         </div>
                         <!-- end footer column -->
                         <!-- start footer column -->
                         <div class="col-xl-3 col-lg-3 col-sm-6 md-mb-50px sm-mb-30px xs-mb-0 order-sm-2 order-lg-5">
-                            <span class="fw-600 d-inline-block text-dark-gray mb-5px">Subscribe newsletter</span>
-                            <p class="lh-28 w-95 mb-10px xs-mb-10px">Subscribe our newsletter to get the latest news and updates!</p>
-                            <div class="d-inline-block w-100 newsletter-style-04 position-relative">
-                                <form action="assets/email-templates/subscribe-newsletter.php" method="post" class="position-relative w-100">
-                                    <input class="fs-15 bg-white w-100 border-0 border-bottom border-1 border-color-dark-gray form-control required" type="email" name="email" placeholder="Enter your email address" />
-                                    <input type="hidden" name="redirect" value="">
-                                    <button class="btn submit" aria-label="submit"><i class="icon feather icon-feather-mail icon-small"></i></button>
-                                    <div class="form-results border-radius-0px p-15px fs-16 lh-24 w-100 text-center position-absolute d-none"></div>
-                                </form>
-                            </div>
+                            <form class="scol-news" method="post" action="api/newsletter">
+    <label for="news-email">Smart security newsletter</label>
+    <p>Subscribe for practical security tips and connectivity updates from Solutions Callout.</p>
+    <div><input type="email" id="news-email" autocomplete="email" maxlength="254" required aria-label="Newsletter email address" placeholder="Your email address">
+    <button class="scol-action" type="submit">Subscribe</button></div>
+    <small>Unsubscribe anytime. <a href="PrivacyPo.html">Privacy policy</a></small>
+    <p role="status"></p>
+</form>
                         </div>
                         <!-- end footer column -->
                     </div>
@@ -246,6 +252,7 @@
                     </div>
                 </div>
             </footer>
+<script src="assets/js/contact.js"></script>
             <!-- end footer -->
             <!-- start scroll progress -->
             <div class="scroll-progress d-none d-xxl-block">
@@ -1081,7 +1088,7 @@
                         <div class="col-xl-8 col-lg-10 mb-9 md-mb-15 position-relative z-index-1 text-center d-flex flex-wrap align-items-center justify-content-center" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
                             <span class="ps-25px pe-25px pt-5px pb-5px mb-25px text-uppercase text-white fs-12 ls-1px fw-600 border-radius-100px bg-gradient-dark-gray-transparent d-inline-flex align-items-center text-start sm-lh-20"><i class="bi bi-megaphone text-white d-inline-block align-middle icon-small me-10px"></i> Your Vision, Our Innovation - Lets start TOGETHER!</span>
                             <h1 class="text-white fw-600 ls-minus-2px mb-50px">Future-ready solutions - transforming ideas into reality</h1>
-                            <a href="#" class="btn btn-extra-large btn-switch-text bg-gradient-tan-geraldine btn-rounded me-10px">
+                            <a href="#" class="btn btn-extra-large btn-switch-text scol-action me-10px">
                                 <span>
                                     <span class="btn-double-text" data-text="Got a project in mind">Got a project in mind</span>
                                     <span><i class="fa-solid fa-arrow-right fa-beat da-lg"></i></span>
@@ -1147,7 +1154,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <a href="#" class="btn btn-extra-large btn-gradient-purple-pink btn-rounded btn-box-shadow d-inline-block mt-30px">Let's talk now <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="#" class="btn btn-extra-large scol-action btn-box-shadow d-inline-block mt-30px">Let's talk now <i class="fa-solid fa-arrow-right"></i></a>
                                     <button title="Close (Esc)" type="button" class="mfp-close mfp-close-btn text-dark-gray mx-auto mt-10px">No thanks</button>
                                 </div>
                                 <button title="Close (Esc)" type="button" class="mfp-close text-dark-gray"></button>

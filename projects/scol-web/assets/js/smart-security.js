@@ -1,7 +1,5 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-service], [data-property]').forEach(function(link){link.addEventListener('click',function(){if(link.dataset.service)document.getElementById('service').value=link.dataset.service;if(link.dataset.property)document.getElementById('property').value=link.dataset.property;});});
-document.getElementById('quote-form').addEventListener('submit',function(e){e.preventDefault();const val=id=>document.getElementById(id).value.trim();const message='Hello Solutions Callout,\n\nI would like to discuss a property security or connectivity enquiry.\n\nName: '+val('name')+'\nProperty: '+val('property')+'\nService: '+val('service')+'\nPostcode: '+val('postcode')+'\nDetails: '+(val('details')||'Not provided')+'\n\nThank you.';const uri='mailto:info@solutionscallout.co.uk?subject='+encodeURIComponent('Smart Security & Connectivity enquiry')+'&body='+encodeURIComponent(message);document.getElementById('quote-status').textContent='Your email draft is ready. If your email app does not open, contact us directly using the email address shown.';window.location.href=uri;});
-
 (function () {
     'use strict';
     const form = document.getElementById('assessment-form');
@@ -117,3 +115,25 @@ document.getElementById('quote-form').addEventListener('submit',function(e){e.pr
     });
     showStep(0, false);
 })();
+
+let shareTimer;
+document.getElementById('share-page').addEventListener('click', async function () {
+    const url = location.origin + location.pathname;
+    const status = document.getElementById('share-status');
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: document.title, url });
+            return;
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Link copied';
+        clearTimeout(shareTimer);
+        shareTimer = setTimeout(() => { status.textContent = ''; }, 2400);
+    } catch {
+        window.prompt('Copy this link', url);
+    }
+});
