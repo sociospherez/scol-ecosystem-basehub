@@ -70,7 +70,7 @@
 <h1 class="text-white fw-600 mb-25px">Secure your property.<br>Connect your world.</h1>
 <p>CCTV, wired networks and ongoing technical support for homes, businesses and managed properties.</p>
 <div class="hero-actions">
-<a href="#quote" class="btn btn-large btn-gradient-purple-pink btn-rounded">Request a site survey <span aria-hidden="true">→</span></a>
+<a href="#assessment" class="btn btn-large btn-gradient-purple-pink btn-rounded">Find the right solution <span aria-hidden="true">→</span></a>
 <a href="#services" class="btn btn-large btn-transparent-white-light btn-rounded border-1">Explore our services</a>
 </div>
 <p class="hero-area"><span aria-hidden="true">●</span> Romford · Havering · East London · surrounding Essex</p>
@@ -90,12 +90,81 @@
 <div class="col"><article class="service-block service-support"><div class="service-visual"><h3>Maintenance &amp; Support</h3></div><div class="service-content"><p>Keep your existing system working.</p><ul><li>Camera and recorder health checks</li><li>Troubleshooting and upgrades</li><li>Planned maintenance options</li></ul><a href="#quote" data-service="Maintenance and support">Discuss maintenance</a></div></article></div>
 </div></div></section>
 <section class="security-section" id="customers"><div class="container">
-<div class="row mb-4"><div class="col-lg-8"><span class="section-label">Who we serve</span><h2>Security that fits your environment.</h2><p>Different properties have different priorities. We start with what you need to protect, connect or improve.</p></div></div>
-<div class="row g-4 row-cols-1 row-cols-md-3">
-<div class="col"><article class="customer-block"><i class="bi bi-house-door" aria-hidden="true"></i><h3>Homeowners</h3><p>Monitor entrances, driveways and gardens with a practical system suited to your home and privacy needs.</p><a href="#quote" class="text-base-color fw-600" data-property="Home">Discuss your home →</a></article></div>
-<div class="col"><article class="customer-block"><i class="bi bi-shop" aria-hidden="true"></i><h3>Businesses</h3><p>Plan security and reliable connectivity across retail premises, offices, workshops and warehouses.</p><a href="#quote" class="text-base-color fw-600" data-property="Business">Discuss your premises →</a></article></div>
-<div class="col"><article class="customer-block"><i class="bi bi-buildings" aria-hidden="true"></i><h3>Landlords &amp; agents</h3><p>Support property portfolios with new installations, system takeovers, handover documentation and maintenance.</p><a href="#quote" class="text-base-color fw-600" data-property="Managed property">Discuss your portfolio →</a></article></div>
+<div class="row mb-4"><div class="col-lg-8"><span class="section-label">Technology for everyday life</span><h2>What matters to you?</h2><p>Technology should solve a real problem, whether you're protecting your family, staying connected or looking after a business.</p></div></div>
+<div class="row g-4 row-cols-1 row-cols-sm-2">
+<div class="col"><article class="customer-block customer-situation"><i class="bi bi-house-door" aria-hidden="true"></i><h3>Feel more at ease at home</h3><p>Know who's at the door, check important areas when you're away and use technology with confidence. We'll discuss camera coverage, mobile access and privacy before installation.</p><a href="#assessment" class="text-base-color fw-600" data-assessment-kind="Home" data-assessment-goal="security">Explore home security →</a></article></div>
+<div class="col"><article class="customer-block customer-situation"><i class="bi bi-wifi" aria-hidden="true"></i><h3>Make everyday technology easier</h3><p>Struggling with unreliable Wi-Fi, connected doorbells or existing devices? Get help with setup, troubleshooting and simple handover so you're comfortable using your technology.</p><a href="#assessment" class="text-base-color fw-600" data-assessment-kind="Home" data-assessment-goal="network">Explore connectivity and support →</a></article></div>
+<div class="col"><article class="customer-block customer-situation"><i class="bi bi-shop" aria-hidden="true"></i><h3>Look after your small business</h3><p>Keep an eye on your premises, support staff and customers with a reliable network, and plan upgrades around your working hours and budget.</p><a href="#assessment" class="text-base-color fw-600" data-assessment-kind="Business" data-assessment-goal="security">Explore business solutions →</a></article></div>
+<div class="col"><article class="customer-block customer-situation"><i class="bi bi-buildings" aria-hidden="true"></i><h3>Manage properties with confidence</h3><p>Maintain systems across rental and shared properties, understand what is already installed, and plan access and handover with the right permissions.</p><a href="#assessment" class="text-base-color fw-600" data-assessment-kind="Managed property">Explore property solutions →</a></article></div>
 </div></div></section>
+<section id="assessment" class="security-section assessment-section">
+<div class="container">
+<div class="row align-items-center mb-4">
+<div class="col-lg-8"><span class="section-label">Your security and connectivity check</span><h2>Not sure where to start? Let's find out together.</h2><p>Answer four quick questions to discover what could work for your property, what to prepare and roughly how much installation time to allow.</p></div>
+<div class="col-lg-4 text-lg-end"><span class="assessment-time"><i class="bi bi-clock" aria-hidden="true"></i> About 1 minute · No contact details needed</span></div>
+</div>
+<div class="assessment-shell row g-0">
+<div class="col-lg-4 assessment-aside">
+<i class="bi bi-shield-check" aria-hidden="true"></i><h3>A little clarity before you commit.</h3>
+<p>We'll help you work out whether you need a new system, an upgrade or simply support with the technology you already own.</p>
+<ul><li>Benefits based on your priorities</li><li>Indicative installation effort</li><li>A practical preparation checklist</li></ul>
+<p class="assessment-aside-note">No obligation. Your answers stay on this page until you choose to include them in an enquiry.</p>
+</div>
+<div class="col-lg-8 assessment-main">
+<noscript><p>Enable JavaScript to use the assessment, or <a href="#quote">contact us directly</a>.</p></noscript>
+<form id="assessment-form" hidden>
+<div class="assessment-progress"><span id="assessment-progress-label">Question 1 of 4</span><progress id="assessment-progress" max="4" value="1" aria-label="Assessment progress"></progress></div>
+<fieldset class="assessment-step" data-step="0">
+<legend tabindex="-1">What kind of property is it?</legend>
+<div class="assessment-options">
+<label class="assessment-choice"><input type="radio" name="kind" value="Home"><span><strong>My home</strong><small>House, flat or other residential property</small></span></label>
+<label class="assessment-choice"><input type="radio" name="kind" value="Business"><span><strong>My business</strong><small>Shop, office or commercial premises</small></span></label>
+<label class="assessment-choice"><input type="radio" name="kind" value="Managed property"><span><strong>A property I manage</strong><small>Rental property or shared building</small></span></label>
+<label class="assessment-choice"><input type="radio" name="kind" value="Other"><span><strong>Something else</strong><small>Community space or another setting</small></span></label>
+</div></fieldset>
+<fieldset class="assessment-step" data-step="1" hidden>
+<legend tabindex="-1">What would you like to achieve?</legend><p class="assessment-help">Choose everything that matters to you.</p>
+<div class="assessment-options">
+<label class="assessment-choice"><input type="checkbox" name="goal" value="security"><span><strong>Peace of mind</strong><small>Keep an eye on entrances and important areas</small></span></label>
+<label class="assessment-choice"><input type="checkbox" name="goal" value="remote"><span><strong>Stay connected remotely</strong><small>View or manage compatible devices on my phone</small></span></label>
+<label class="assessment-choice"><input type="checkbox" name="goal" value="network"><span><strong>Reliable connectivity</strong><small>Improve Wi-Fi or wired network reliability</small></span></label>
+<label class="assessment-choice"><input type="checkbox" name="goal" value="smart"><span><strong>Make everyday life easier</strong><small>Connected doorbells and smart property devices</small></span></label>
+<label class="assessment-choice"><input type="checkbox" name="goal" value="support"><span><strong>Fix or improve my existing equipment</strong><small>Restore functionality, upgrade or maintain</small></span></label>
+<label class="assessment-choice"><input type="checkbox" name="goal" value="unsure"><span><strong>I'm still exploring</strong><small>Help me work out what's appropriate</small></span></label>
+</div></fieldset>
+<fieldset class="assessment-step" data-step="2" hidden>
+<legend tabindex="-1">What do you already have?</legend>
+<div class="assessment-options">
+<label class="assessment-choice"><input type="radio" name="existing" value="none"><span><strong>Nothing yet</strong><small>Starting from scratch</small></span></label>
+<label class="assessment-choice"><input type="radio" name="existing" value="working"><span><strong>A working system</strong><small>Looking to add or improve features</small></span></label>
+<label class="assessment-choice"><input type="radio" name="existing" value="faulty"><span><strong>Equipment with problems</strong><small>Something needs checking or fixing</small></span></label>
+<label class="assessment-choice"><input type="radio" name="existing" value="unknown"><span><strong>Not sure</strong><small>Need help understanding what's installed</small></span></label>
+</div></fieldset>
+<fieldset class="assessment-step" data-step="3" hidden>
+<legend tabindex="-1">How much of the property needs attention?</legend>
+<div class="assessment-options">
+<label class="assessment-choice"><input type="radio" name="scope" value="small"><span><strong>One or two areas</strong><small>A small, straightforward setup or repair</small></span></label>
+<label class="assessment-choice"><input type="radio" name="scope" value="medium"><span><strong>Several areas</strong><small>Multiple rooms, devices or entrances</small></span></label>
+<label class="assessment-choice"><input type="radio" name="scope" value="large"><span><strong>Whole property or multiple sites</strong><small>More extensive coverage or infrastructure</small></span></label>
+<label class="assessment-choice"><input type="radio" name="scope" value="unknown"><span><strong>Not sure yet</strong><small>I'd prefer advice on the appropriate scope</small></span></label>
+</div></fieldset>
+<p id="assessment-error" role="alert" class="assessment-error" hidden>Please select at least one option to continue.</p>
+<div class="assessment-actions"><button type="button" id="assessment-back" class="assessment-back" hidden>← Back</button><button type="submit" id="assessment-next" class="btn btn-large btn-gradient-purple-pink btn-rounded">Continue →</button></div>
+</form>
+<div id="assessment-result" hidden>
+<span class="section-label">Your preliminary plan</span><h3 id="assessment-result-title" tabindex="-1">A starting point tailored to you</h3>
+<p id="assessment-summary"></p>
+<div class="assessment-result-grid">
+<div><h4><i class="bi bi-check-circle" aria-hidden="true"></i> What you could gain</h4><ul id="assessment-benefits"></ul></div>
+<div><h4><i class="bi bi-clock" aria-hidden="true"></i> Indicative on-site time</h4><p id="assessment-duration" class="assessment-duration"></p><p id="assessment-duration-note" class="assessment-help"></p></div>
+<div class="assessment-checklist"><h4><i class="bi bi-list-check" aria-hidden="true"></i> Before an installation</h4><ul id="assessment-prep"></ul></div>
+</div>
+<p class="assessment-help">These are illustrative planning ranges, not a quote or guaranteed installation schedule. Equipment availability, permissions, cabling and a site check may change the scope and timing.</p>
+<div class="assessment-actions"><button type="button" id="assessment-edit" class="assessment-back">← Change answers</button><button type="button" id="assessment-enquire" class="btn btn-large btn-gradient-purple-pink btn-rounded">Use my plan in an enquiry →</button></div>
+<button type="button" id="assessment-reset" class="assessment-back assessment-reset">Start again</button>
+</div>
+</div></div>
+</div></section>
 <section class="security-section process"><div class="container">
 <span class="section-label">How it works</span><h2 class="text-white">From first conversation to ongoing support.</h2>
 <div class="row g-4 mt-2 row-cols-1 row-cols-sm-2 row-cols-lg-4">
