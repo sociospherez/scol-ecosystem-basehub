@@ -1,0 +1,94 @@
+:root {
+    --scol-radius: 10px;
+    --scol-accent: #5046b8;
+    --scol-on-accent: #fff;
+    --scol-hover: #403699;
+    --scol-tint: #efedfc;
+    --scol-tint-hover: #e2defa;
+    --scol-deep: #252840;
+}
+
+.btn.scol-action, button.scol-action, .btn.scol-outline {
+    border-radius: var(--scol-radius);
+    background: var(--scol-accent);
+    color: var(--scol-on-accent);
+    border: 1px solid transparent;
+    font-weight: 600;
+    white-space: normal;
+    max-width: 100%;
+    min-height: 48px;
+    transition: background-color .18s, transform .18s;
+}
+.btn.scol-outline {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,.75);
+}
+.btn.scol-action:hover, button.scol-action:hover {
+    background: var(--scol-hover);
+    color: var(--scol-on-accent);
+}
+.btn.scol-outline:hover {
+    background: #fff;
+    color: var(--scol-deep);
+}
+:is(.scol-action,.scol-outline):focus-visible {
+    outline: 3px solid #afa6fa;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+    :is(.scol-action,.scol-outline):hover {transform: translateY(-2px)}
+}
+@media (max-width:575px) {
+    .hero-actions .btn, .assessment-actions .btn {width:100%}
+}
+
+.navbar .enquiry-slot {align-self:center;line-height:1}
+.navbar a.scol-enquiries {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    align-self:center!important;height:44px;min-width:44px;padding:0 15px;border-radius:var(--scol-radius);
+    background:var(--scol-accent);color:var(--scol-on-accent);font-size:14px;font-weight:600;line-height:1;
+}
+.navbar a.scol-enquiries i {display:flex;font-size:18px}
+.navbar a.scol-enquiries:hover {background:var(--scol-hover);color:var(--scol-on-accent)}
+.navbar a.scol-enquiries:focus-visible {outline:3px solid #afa6fa;outline-offset:3px}
+@media(max-width:399px){
+    .navbar a.scol-enquiries {padding:0}
+    .navbar a.scol-enquiries span {display:none}
+    .navbar .enquiry-slot {padding-inline:0}
+}
+
+.navbar a.scol-enquiries, .btn.scol-action, .security-page .quote-panel button,
+.security-page :is(.service-block,.customer-situation) a {
+    box-shadow:0 2px 6px rgba(20,40,66,.11);
+}
+
+.navbar .enquiry-slot {gap:8px}
+.navbar a.quick-check, .check-prompt {
+    display:inline-flex;align-self:center!important;align-items:center;gap:6px;min-height:44px;
+    padding:10px 12px;background:var(--scol-tint);color:var(--scol-accent);border-radius:10px;
+    font-size:14px;font-weight:600;line-height:1.4;
+}
+.navbar a.quick-check:hover,.check-prompt:hover {background:var(--scol-tint-hover);color:var(--scol-hover)}
+.navbar a.quick-check i {display:flex;font-size:17px}
+.scol-news {max-width:600px;color:#252840;font-size:14px;line-height:1.5}
+.scol-news label {font-size:18px;font-weight:700}
+.scol-news p {margin:6px 0 12px}
+.scol-news div {display:flex;gap:8px;flex-wrap:wrap}
+.scol-news input {flex:1 1 160px;min-width:0;margin:0;border:1px solid #abbdd9;border-radius:10px;padding:10px;font-size:16px}
+.scol-news button {padding:0 16px}
+.scol-news small {display:block;margin-top:8px}
+.scol-news a,.quote-panel .notice a {color:var(--scol-accent);text-decoration:underline}
+.scol-news [role=status],#quote-status {color:var(--scol-accent);font-weight:600}
+@media(max-width:520px){
+    .navbar a.scol-enquiries span,.navbar a.quick-check i {display:none}
+    .navbar a.scol-enquiries {padding:0}
+    .navbar a.quick-check {font-size:12px;padding:6px}
+    .navbar .enquiry-slot {padding:0;gap:4px}
+    .navbar .menu-order {padding-left:6px}
+}
+@media(max-width:360px){.navbar .navbar-brand img {max-width:80px;height:auto}}
+@media(max-width:360px){
+    .navbar .enquiry-slot .quick-check {font-size:0;gap:0;width:44px;justify-content:center}
+    .navbar .enquiry-slot .quick-check i {display:flex;font-size:18px}
+}

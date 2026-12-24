@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="assets/css/icon.css"/>
   <link rel="stylesheet" href="assets/css/responsive.css"/>
   <link rel="stylesheet" href="assets/css/it-business.css"/>
+  <link rel="stylesheet" href="assets/css/buttons.css"/>
+<link rel="stylesheet" href="assets/css/appearance.css">
+    <script src="assets/js/appearance.js"></script>
 </head>
 <body data-mobile-nav-style="full-screen-menu" data-mobile-nav-bg-color="#252840">
   <!-- header (reuse your site header) -->
@@ -22,13 +25,13 @@
     <nav class="navbar navbar-expand-lg header-transparent bg-transparent header-reverse glass-effect" data-header-hover="light">
       <div class="container-fluid">
         <div class="col-auto col-xxl-3 col-lg-2 me-lg-0 me-auto">
-          <a class="navbar-brand" href="index.html">
+          <a class="navbar-brand" href="index.html" aria-label="Solutions Callout home">
             <img src="assets/images/Scol-business-logo-white@2x.png" alt="" class="default-logo">
             <img src="assets/images/Scol-business-logo-dark@2x.png" alt="" class="alt-logo">
             <img src="assets/images/Scol-business-logo-dark@2x.png" alt="" class="mobile-logo">
           </a>
         </div>
-        <div class="col-auto col-xxl-6 col-lg-8 menu-order position-static">
+        <div class="col-auto flex-lg-grow-1 menu-order position-static">
           <button class="navbar-toggler float-start" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
             <span class="navbar-toggler-line"></span>
             <span class="navbar-toggler-line"></span>
@@ -38,8 +41,8 @@
           <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
             <ul class="navbar-nav">
               <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-              <li class="nav-item"><a href="partnership.html" class="nav-link active">Our Collaborations</a></li>
-               <li class="nav-item"><a href="smart-security.html" class="nav-link">Smart Security</a></li>
+
+              <li class="nav-item"><a href="partnership.html" class="nav-link active" aria-current="page">Our Collaborations</a></li>
 
               <!-- <li class="nav-item"><a href="#" class="nav-link">Services</a></li>
               <li class="nav-item"><a href="#" class="nav-link">Case studies</a></li>
@@ -48,10 +51,13 @@
             </ul>
           </div>
         </div>
-        <div class="col-auto col-xxl-3 col-lg-2 text-end d-none d-sm-flex">
-          <div class="header-button">
-            <a href="#contact" class="btn btn-large btn-transparent-white-light btn-rounded text-transform-none border-1">Start a project<i class="fa-solid fa-arrow-right"></i></a>
-          </div>
+        <div class="col-auto d-flex align-items-center justify-content-end enquiry-slot">
+          <label class="appearance" title="Choose light, dark or automatic theme">
+                    <i class="bi bi-circle-half" aria-hidden="true"></i>
+                    <select aria-label="Colour theme"><option value="auto">Auto · local time</option><option value="light">Light</option><option value="dark">Dark</option></select>
+                </label>
+                <a href="index.html#assessment" class="quick-check" aria-label="Take the 1-minute security check"><i class="bi bi-stopwatch" aria-hidden="true"></i>1-min check</a>
+                <a href="index.html#quote" class="scol-enquiries" aria-label="Enquiries"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Enquiries</span></a>
         </div>
       </div>
     </nav>
@@ -68,10 +74,10 @@
           </span>
           <h1 class="text-white fw-600 ls-minus-2px mb-15px">Communication that understands — not just connects</h1>
           <p class="text-white opacity-7 fs-18 w-85 mx-auto">Together we pair a proven VoIP & connectivity backbone with security and behavioural intelligence — turning every interaction into learning and improvement.</p>
-          <a href="#framework" class="btn btn-extra-large btn-switch-text bg-gradient-tan-geraldine btn-rounded me-10px mt-10px">
+          <a href="#framework" class="btn btn-extra-large btn-switch-text scol-action me-10px mt-10px">
             <span><span class="btn-double-text" data-text="See the framework">See the framework</span><span><i class="fa-solid fa-arrow-right"></i></span></span>
           </a>
-          <a href="#contact" class="btn btn-extra-large btn-switch-text btn-transparent-white-light btn-rounded border-2 mt-10px">
+          <a href="#contact" class="btn btn-extra-large btn-switch-text scol-outline border-2 mt-10px">
             <span><span class="btn-double-text" data-text="Book a pilot">Book a pilot</span><span><i class="fa-solid fa-phone"></i></span></span>
           </a>
         </div>
@@ -339,10 +345,10 @@
           </span>
           <h2 class="text-white fw-600 ls-minus-2px mb-10px">Start with the base connectivity bundle</h2>
           <p class="text-white opacity-7 mb-25px">Add security. Switch on intelligence when you’re ready.</p>
-          <a href="mailto:info@solutionscallout.co.uk" class="btn btn-extra-large btn-switch-text bg-gradient-tan-geraldine btn-rounded me-10px">
+          <a href="mailto:info@solutionscallout.co.uk" class="btn btn-extra-large btn-switch-text scol-action me-10px">
             <span><span class="btn-double-text" data-text="Email us now">Email us now</span><span><i class="fa-solid fa-arrow-right"></i></span></span>
           </a>
-          <a href="tel:7404240893" class="btn btn-extra-large btn-switch-text btn-transparent-white-light btn-rounded border-2">
+          <a href="tel:+447404240893" class="btn btn-extra-large btn-switch-text scol-outline border-2">
             <span><span class="btn-double-text" data-text="Call 07404 240 893">Call 07404 240 893</span><span><i class="fa-solid fa-phone"></i></span></span>
           </a>
         </div>
@@ -365,10 +371,10 @@
     <div class="container position-relative">
       <div class="row justify-content-center pt-5 sm-pt-40px">
         <div class="col-6 col-xl-3 col-lg-12 col-sm-6 last-paragraph-no-margin text-xl-start text-lg-center lg-mb-50px sm-mb-30px">
-          <a href="#" class="footer-logo mb-15px d-inline-block">
+          <a href="index.html" aria-label="Solutions Callout home" class="footer-logo mb-15px d-inline-block">
             <img src="assets/images/Scol-business-logo-dark@2x.png" alt="">
           </a>
-          <p class="lh-28 w-90 xl-w-100 mx-lg-auto mx-xl-0">Gearing your company through an innovative strategy.</p>
+          <p class="lh-28 w-90 xl-w-100 mx-lg-auto mx-xl-0">Smart security and connectivity for homes and businesses.</p>
           <div class="elements-social social-icon-style-02 mt-15px">
             <ul class="medium-icon dark">
               <li class="my-0"><a class="linkedin" href="https://www.linkedin.com/company/solcoltd/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
@@ -378,40 +384,39 @@
         <div class="col-6 col-xl-2 col-lg-3 col-sm-4 xs-mb-30px">
           <span class="fw-600 d-block text-dark-gray mb-5px">Company</span>
           <ul>
-            <li><a href="#">Who we are</a></li>
-            <li><a href="#">Our services</a></li>
-            <li><a href="#">Our clients</a></li>
-            <li><a href="#contact">Contact us</a></li>
-            <li><a href="PrivacyPo.html" target="_blank">Privacy policy</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#assessment">Security check</a></li>
+            <li><a href="partnership.html">Our Collaborations</a></li>
+            <li><a href="index.html#quote">Enquiries</a></li>
+            <li><a href="#contact">Partnership enquiries</a></li>
+            <li><a href="PrivacyPo.html">Privacy policy</a></li>
           </ul>
         </div>
         <div class="col-6 col-xl-2 col-lg-3 col-md-5 col-sm-4 xs-mb-30px">
           <span class="fw-600 d-block text-dark-gray mb-5px">Services</span>
           <ul>
-            <li><a href="#">Planning</a></li>
-            <li><a href="#">Research</a></li>
-            <li><a href="#">Consulting</a></li>
-            <li><a href="#">Analysis</a></li>
+            <li><a href="index.html#service-cctv">CCTV &amp; Surveillance</a></li>
+            <li><a href="index.html#service-network">Networking &amp; Connectivity</a></li>
+            <li><a href="index.html#service-smart">Smart Property Technology</a></li>
+            <li><a href="index.html#service-support">Maintenance &amp; Support</a></li>
           </ul>
         </div>
         <div class="col-6 col-xl-2 col-lg-3 col-md-3 col-sm-4 xs-mb-30px">
           <span class="fw-600 d-block text-dark-gray mb-5px">Need help?</span>
           <span>Call us directly?</span>
-          <span class="d-block mb-10px"><a class="text-dark-gray fw-600" href="tel:7404240893">(44) 7404 240 893</a></span>
+          <span class="d-block mb-10px"><a class="text-dark-gray fw-600" href="tel:+447404240893">(44) 7404 240 893</a></span>
           <span>Need support?</span>
           <a href="mailto:info@solutionscallout.co.uk" class="text-dark-gray fw-600">info@solutionscallout.co.uk</a>
         </div>
         <div class="col-xl-3 col-lg-3 col-sm-6 md-mb-50px sm-mb-30px xs-mb-0">
-          <span class="fw-600 d-block text-dark-gray mb-5px">Subscribe newsletter</span>
-          <p class="lh-28 w-95 mb-10px xs-mb-10px">Subscribe our newsletter to get the latest news and updates!</p>
-          <div class="d-inline-block w-100 newsletter-style-04 position-relative">
-            <form action="assets/email-templates/subscribe-newsletter.php" method="post" class="position-relative w-100">
-              <input class="fs-15 bg-white w-100 border-0 border-bottom border-1 border-color-dark-gray form-control required" type="email" name="email" placeholder="Enter your email address"/>
-              <input type="hidden" name="redirect" value="">
-              <button class="btn submit" aria-label="submit"><i class="icon feather icon-feather-mail icon-small"></i></button>
-              <div class="form-results border-radius-0px p-15px fs-16 lh-24 w-100 text-center position-absolute d-none"></div>
-            </form>
-          </div>
+          <form class="scol-news" method="post" action="api/newsletter">
+    <label for="news-email">Smart security newsletter</label>
+    <p>Subscribe for practical security tips and connectivity updates from Solutions Callout.</p>
+    <div><input type="email" id="news-email" autocomplete="email" maxlength="254" required aria-label="Newsletter email address" placeholder="Your email address">
+    <button class="scol-action" type="submit">Subscribe</button></div>
+    <small>Unsubscribe anytime. <a href="PrivacyPo.html">Privacy policy</a></small>
+    <p role="status"></p>
+</form>
         </div>
       </div>
       <div class="row justify-content-center align-items-center pt-7">
@@ -422,6 +427,7 @@
       </div>
     </div>
   </footer>
+<script src="assets/js/contact.js"></script>
 
   <!-- scroll + js -->
   <div class="scroll-progress d-none d-xxl-block">

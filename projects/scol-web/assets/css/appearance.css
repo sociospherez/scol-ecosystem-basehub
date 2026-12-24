@@ -1,0 +1,142 @@
+.navbar .appearance {
+    position:relative;display:grid;place-items:center;align-self:center!important;
+    width:44px;height:44px;margin:0;background:var(--scol-tint);color:var(--scol-accent);border-radius:10px;
+}
+.appearance i {display:flex;font-size:18px}
+.appearance select {position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.appearance:focus-within {outline:3px solid #968ce5;outline-offset:2px}
+@media(max-width:450px){
+    .navbar .enquiry-slot .quick-check {font-size:0;gap:0;width:44px;justify-content:center}
+    .navbar .enquiry-slot .quick-check i {display:flex;font-size:18px}
+    .navbar .container-fluid {padding-inline:8px}
+    .navbar .navbar-brand {margin:0;padding:0}
+    .navbar .menu-order {padding-inline:5px}
+    .navbar .enquiry-slot,.navbar .enquiry-slot>div {gap:2px!important}
+}
+.security-page .security-hero {isolation:isolate}
+.security-page .security-hero::before {z-index:-1}
+.hero-scenes {position:absolute;inset:0;overflow:hidden;z-index:-2;container-type:size}
+.hero-scenes div {
+    position:absolute;inset:0;margin:auto;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);
+    background:url('../images/service-photography.webp') left top/200% 200% no-repeat;
+    opacity:0;filter:brightness(.69) saturate(.75);animation:scene 42s infinite ease-in-out;
+}
+.hero-scenes div+div {background-position:left bottom;animation-delay:14s}
+@keyframes scene {0%,24%,61%,100% {opacity:0} 33%,52% {opacity:1}}
+.paused .hero-scenes div {animation-play-state:paused}
+.scene-control {position:absolute;left:16px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:#101d35aa;color:white;font-size:22px}
+.scene-control i {display:flex}
+@media(prefers-reduced-motion:reduce){.scene-control,.hero-scenes {display:none}.hero-scenes div {animation:none}}
+.visit-info {padding:48px 0}
+.visit-info h2 {margin-bottom:26px}
+.visit-info h3 {font-size:19px;line-height:1.4;font-weight:600;margin-bottom:8px}
+.visit-info p,#faq p {margin:0;line-height:1.6;font-size:16px}
+.visit-info a {color:var(--scol-accent);white-space:nowrap}
+#faq {scroll-margin-top:80px}
+#faq details {border-bottom:1px solid #839ab74d;padding:16px 0}
+#faq summary {display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;line-height:1.45;cursor:pointer}
+#faq summary::-webkit-details-marker {display:none}
+#faq summary::after {content:'+';color:var(--scol-accent);font-size:24px}
+#faq details[open] summary::after {content:'−'}
+#faq p {padding:10px 24px 0 0}
+.site-end {
+    background:var(--scol-deep);
+    border-top:1px solid #ffffff24;font-size:14px;line-height:1.6;
+}
+.site-end .container {padding-block:22px}
+.site-end .newsletter-row {border-bottom:1px solid #ffffff30}
+.site-end :is(a,p,label,small,.scol-news) {color:#f3eff8}
+.site-end a:hover,.site-end label {color:white}
+.site-end .scol-news [role=status] {color:#f3eff8}
+.site-end .scol-news p:empty {display:none}
+.site-end input {background:white;color:#17223a}
+.site-end .footer-logo img {max-height:36px}
+@media(min-width:992px){
+    .site-end .scol-news {max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:center}
+    .site-end .scol-news div {grid-column:2;grid-row:1/3}
+    .site-end .scol-news small {grid-column:2}
+    .site-end .scol-news p {margin:0}
+}
+@media(max-width:575px){.site-end .container:last-child {padding-bottom:82px}}
+@media(min-width:576px) and (max-width:1200px){.site-end .container,#faq .container,.visit-info .container {padding-right:58px}}
+
+html[data-theme=dark] {
+    --scol-accent:#beb7ff;
+    --scol-on-accent:#20212d;
+    --scol-hover:#d1ccff;
+    --scol-tint:#414258;
+    --scol-tint-hover:#50516b;
+    color-scheme:dark;--night:#20212d;--panel:#303244;--ink:#faf9ff;--soft:#dedfea;--link:#beb7ff}
+[data-theme=dark] body,[data-theme=dark] .security-page {background:var(--night);color:var(--ink)}
+[data-theme=dark] :is(.security-band,.service-block,.customer-situation,.assessment-shell,.assessment-choice,.quote-panel,.assessment-result-grid>div,.bg-white,.footer-light,.floating-contact) {
+    background:var(--panel)!important;border-color:#565970!important;color:var(--ink)!important;
+}
+[data-theme=dark] :is(.bg-very-light-gray,.assessment-section) {background-color:#262839!important;color:var(--ink)!important}
+[data-theme=dark] .assessment-choice:has(input:checked) {background:#423f62!important;border-color:var(--scol-accent)!important}
+[data-theme=dark] body :is(h1,h2,h3,h4,h5,h6,h8,legend,.text-dark-gray,.quote-panel label,.assessment-choice,.scol-news,.footer-light span) {color:var(--ink)!important}
+[data-theme=dark] body :is(p,.text-medium-gray,.assessment-time,.assessment-choice small,.assessment-result-grid ul,.service-block ul,.assessment-help,footer li) {color:var(--soft)!important}
+[data-theme=dark] body :is(.section-label,.text-base-color,.assessment-progress,.assessment-back,.assessment-duration,.visit-info a,.notice a,.scol-news a,.floating-contact a,.floating-contact button,.footer-light a,#quote-status,.customer-block>i,.scol-news [role=status]) {color:var(--link)!important}
+[data-theme=dark] body .assessment-error {color:#ffb4b4!important}
+[data-theme=dark] body :is(input,textarea)::placeholder {color:#c8c3d4}
+[data-theme=dark] .floating-contact :is(a,button):hover {background:#454862}
+[data-theme=dark] header .navbar {background:#292b3b!important}
+[data-theme=dark] header .navbar .navbar-brand img {content:url("../images/Scol-business-logo-white@2x.png")}
+[data-theme=dark] header .navbar .navbar-toggler-line {background:white!important}
+[data-theme=dark] header .navbar .navbar-nav .nav-link {color:var(--ink)!important}
+[data-theme=dark] .footer-light .footer-logo img {content:url("../images/Scol-business-logo-white@2x.png")}
+html[data-theme=dark] body header.sticky.sticky-active nav.navbar.header-transparent.glass-effect.bg-transparent,
+html[data-theme=dark] body header nav.navbar.bg-transparent.glass-effect {background:#292b3b!important}
+@media(max-width:450px){
+    header .navbar .container-fluid {flex-wrap:nowrap!important;padding-inline:8px!important}
+    header .navbar .container-fluid>div {padding-inline:3px!important}
+    header .navbar .menu-order {min-width:32px}
+    header .navbar .navbar-brand img {max-width:80px}
+}
+@media(min-width:451px) and (max-width:575px){
+    .navbar .enquiry-slot .quick-check {font-size:0;gap:0;width:44px;justify-content:center}
+    .navbar .enquiry-slot .quick-check i {display:flex;font-size:18px}
+}
+
+
+[data-theme=dark] :is(.quote-panel,.scol-news) :is(input,select,textarea) {
+    background-color:#20212d;color:var(--ink);border-color:#938da2;
+}
+[data-theme=dark] .security-page .assessment-aside,
+[data-theme=dark] .security-page .process {background:var(--scol-deep)}
+[data-theme=dark] .site-end {background:var(--panel)}
+[data-theme=dark] .security-page :is(.service-content,.customer-situation,.visit-info,#faq,.quote-panel) p {
+    font-weight:400;line-height:1.65;
+}
+[data-theme=dark] .security-page .assessment-choice small {font-size:14px}
+[data-theme=dark] #faq details {border-color:#55586d}
+[data-theme=dark] #faq summary::after {color:var(--scol-accent)}
+[data-theme=dark] .security-page .security-band .row>div {border-color:#565970;color:var(--ink)}
+[data-theme=dark] .security-page .assessment-result-grid>div {background:#292b3b!important}
+[data-theme=dark] .security-page .assessment-main :is(.assessment-duration,h4 i) {color:var(--link)}
+[data-theme=dark] body .site-end .scol-news a {color:#fff!important}
+[data-theme=dark] .security-page .quote-panel :is(input,select,textarea) {background-color:#20212d;color:var(--ink);border-color:#938da2}
+
+body {--base-color:var(--scol-accent)}
+html[data-theme=light] .security-page .bg-very-light-gray {background-color:#f4f3fb!important}
+.site-end .scol-news a {color:#eeeaff}
+[data-theme=dark] :is(.service-block,.customer-situation,.assessment-shell,.quote-panel,.floating-contact) {
+    background-image:linear-gradient(150deg,#ffffff0e,transparent 46%)!important;
+    box-shadow:inset 0 1px #ffffff12,0 6px 20px #11121c33;
+}
+[data-theme=dark] .navbar a.scol-enquiries,
+[data-theme=dark] .btn.scol-action,
+[data-theme=dark] button.scol-action {
+    color:var(--scol-on-accent);
+    box-shadow:inset 0 1px #ffffff59,0 3px 9px #0002;
+}
+[data-theme=dark] .navbar a.quick-check,
+[data-theme=dark] .navbar .appearance,
+[data-theme=dark] .check-prompt {color:#e4e0ff}
+[data-theme=dark] .security-page :is(.service-block li i,.service-block a,.customer-situation a) {color:#e4e0ff}
+[data-theme=dark] .site-end .scol-news input {background:var(--night);color:var(--ink)}
+
+/* The secondary pages retain their expanded footer navigation. */
+html[data-theme=light] footer.footer-light {background:var(--scol-deep)}
+html[data-theme=light] footer.footer-light :is(a,span,p,label,small,.text-dark-gray,.scol-news) {color:#eeeaff!important}
+html[data-theme=light] footer.footer-light a:hover {color:white!important;text-decoration:underline}
+html[data-theme=light] footer.footer-light .footer-logo img {content:url("../images/Scol-business-logo-white@2x.png")}
