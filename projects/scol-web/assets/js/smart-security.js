@@ -149,3 +149,49 @@ document.getElementById('share-page').addEventListener('click', async function (
         window.prompt('Copy this link', url);
     }
 });
+
+// UK-local request windows. The countdown is not a claim of actual availability.
+(function () {
+    const status = document.getElementById('same-day-status');
+    const countdown = document.getElementById('same-day-countdown');
+    const call = document.getElementById('same-day-call');
+    if (!status || !countdown || !call) return;
+    const ukClock = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit',
+        second: '2-digit', hourCycle: 'h23'
+    });
+    const start = 8 * 3600, regularEnd = 11 * 3600, extendedEnd = 13 * 3600;
+    function duration(seconds) {
+        const minutes = Math.max(1, Math.ceil(seconds / 60));
+        const hours = Math.floor(minutes / 60);
+        return (hours ? hours + 'h ' : '') + (minutes % 60) + 'm';
+    }
+    function update() {
+        const parts = Object.fromEntries(ukClock.formatToParts(new Date()).map(p => [p.type, p.value]));
+        const now = Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second);
+        let message, remaining = '', action;
+        if (now < start) {
+            message = 'Same-day requests from 8am (UK time).';
+            remaining = 'Opens in ' + duration(start - now);
+            action = 'Call from 8am';
+        } else if (now < regularEnd) {
+            message = 'Call to request a same-day visit.';
+            remaining = 'Main request window: ' + duration(regularEnd - now) + ' left';
+            action = 'Call to request';
+        } else if (now < extendedEnd) {
+            message = 'Late requests: call to check availability.';
+            remaining = 'Extended window: ' + duration(extendedEnd - now) + ' left';
+            action = 'Call to check';
+        } else {
+            message = 'Same-day request window closed.';
+            action = 'Call about next availability';
+        }
+        if (status.textContent !== message) status.textContent = message;
+        countdown.hidden = !remaining;
+        if (countdown.textContent !== remaining) countdown.textContent = remaining;
+        const actionText = call.lastChild;
+        if (actionText.nodeType === 3 && actionText.textContent.trim() !== action) actionText.textContent = ' ' + action;
+    }
+    update();
+    setInterval(update, 1000);
+})();

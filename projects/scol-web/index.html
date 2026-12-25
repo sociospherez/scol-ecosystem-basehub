@@ -21,7 +21,7 @@
             <link rel="stylesheet" href="assets/css/responsive.css"/>
             <link rel="stylesheet" href="assets/css/it-business.css" />
             <link rel="stylesheet" href="assets/css/buttons.css"/>
-            <link rel="stylesheet" href="assets/css/smart-security.css?v=receipt-20261225" />
+            <link rel="stylesheet" href="assets/css/smart-security.css?v=sameday-20261225" />
         <link rel="stylesheet" href="assets/css/appearance.css">
     <script src="assets/js/appearance.js"></script>
 </head>
@@ -85,8 +85,16 @@
 </section>
 <section class="security-band" aria-label="Service benefits">
 <div class="container"><div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3">
-<div><i class="bi bi-calendar-check" aria-hidden="true"></i><span>Same-day appointments*</span></div><div><i class="bi bi-tools" aria-hidden="true"></i><span>Flexible installation</span></div><div><i class="bi bi-headset" aria-hidden="true"></i><span>Rapid technical support</span></div>
-</div><p class="security-band-note">*Subject to engineer and equipment availability, location and scope of work.</p></div>
+<div class="same-day-benefit">
+    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+    <div class="same-day-content">
+        <span class="same-day-title">Same-day appointments*</span>
+        <span id="same-day-status" class="same-day-status">Call 8am–11am; up to 1pm if available.</span>
+        <span id="same-day-countdown" class="same-day-countdown" hidden></span>
+        <a id="same-day-call" href="tel:+447404240893"><i class="bi bi-telephone" aria-hidden="true"></i> Call to request</a>
+    </div>
+</div><div><i class="bi bi-tools" aria-hidden="true"></i><span>Flexible installation</span></div><div><i class="bi bi-headset" aria-hidden="true"></i><span>Rapid technical support</span></div>
+</div><p class="security-band-note">*UK time. Appointment requests only; subject to engineer and equipment availability, location and scope of work. No appointment is confirmed until agreed with us.</p></div>
 </section>
 <section id="visit" class="visit-info">
     <div class="container">
@@ -221,7 +229,7 @@
             <details><summary>Can you install equipment I already own?</summary>
                 <p>Yes, where equipment is compatible and suitable for the job. Share the device models and what you need so we can confirm the installation requirements before booking.</p></details>
             <details><summary>Do you offer same-day appointments?</summary>
-                <p>Ask us about the earliest available appointment. Same-day visits are subject to engineer availability, location, equipment and the work involved. We confirm the timing before you book.</p></details>
+                <p>For same-day appointments, call between 8am and 11am (UK time). We may be able to accommodate later requests until 1pm, subject to availability. After that, ask about the next available appointment. We confirm timing directly with you.</p></details>
             <details><summary>Will this work with my Ubiquiti UniFi network?</summary>
                 <p>Tell us which UniFi gateway, switches and access points you use, and whether you use UniFi Protect. We’ll check camera compatibility, available ports and power requirements for your setup.</p></details>
             <details><summary>Do I need an app or a new phone?</summary>
@@ -295,6 +303,6 @@
 <script src="assets/js/jquery.js"></script>
 <script src="assets/js/vendors.min.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/smart-security.js?v=usecases-20261225"></script>
+<script src="assets/js/smart-security.js?v=sameday-20261225"></script>
 </body>
 </html>

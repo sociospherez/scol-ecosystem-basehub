@@ -190,3 +190,13 @@
 .security-page #receipt-qr{display:block;width:100%;max-width:250px;height:auto;margin:12px auto;padding:0;border:1px solid #dce4f0;border-radius:8px;background:#fff}
 .security-page .quote-panel #save-enquiry-qr{width:auto;max-width:100%;padding:12px 22px;margin:0 auto}
 .security-page .enquiry-receipt .receipt-note{font-size:12px;margin-bottom:0}
+
+/* Time-aware callout notice; informational only, never a booking widget. */
+.security-page .security-band .same-day-benefit{align-items:center}
+.security-page .same-day-content{display:flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1.3;min-width:0}
+.security-page .same-day-title{font-weight:700}
+.security-page .same-day-status{font-size:12px;font-weight:500;color:inherit}
+.security-page .same-day-countdown{font-size:12px;line-height:1.3;display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;color:var(--scol-accent);background:var(--scol-tint);font-weight:700;font-variant-numeric:tabular-nums}
+.security-page .same-day-countdown[hidden]{display:none!important}
+.security-page .same-day-content a{display:inline-flex;align-items:center;gap:5px;color:var(--scol-accent);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.security-page .same-day-content a i{font-size:13px}
