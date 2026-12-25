@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createAdmin } from './admin.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs';
@@ -30,7 +31,7 @@ export function settings(env) {
             !(url.protocol === 'https:' || (url.protocol === 'http:' && url.hostname === '127.0.0.1')))
             throw Error('Expected an exact HTTPS or local loopback origin');
     }
-    return {db, port, origins};
+    return {db, port, origins, adminHash:env.SCOL_ADMIN_PASSWORD_SHA256};
 }
 
 export function initialise(path) {
@@ -92,8 +93,9 @@ function staticFile(path, res) {
     } catch { return false; }
 }
 
-export function createSite({db,origins}) {
+export function createSite({db,origins,adminHash}) {
     if (!existsSync(db)) throw Error('Missing database. Run --init explicitly.');
+    const admin = createAdmin({db,origins,adminHash});
     return createServer({requestTimeout:15000}, async (req,res) => {
         const path = req.url.split('?')[0];
         res.setHeader('X-Content-Type-Options','nosniff');
@@ -101,6 +103,10 @@ export function createSite({db,origins}) {
         function reply(status, body = {error:status}) {
             res.writeHead(status, {'Content-Type':'application/json'});
             res.end(JSON.stringify(body));
+        }
+        if (path === '/admin/enquiries' || path === '/admin/enquiries/') {
+            try { await admin(req,res); } catch { if (!res.headersSent) reply(503); else res.end(); }
+            return;
         }
         if (!routes.includes(path)) {
             if (['GET','HEAD'].includes(req.method) && staticFile(path,res)) return;
@@ -136,3 +142,4 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (process.argv.includes('--init')) initialise(config.db);
     else createSite(config).listen(config.port,'127.0.0.1');
 }
+
