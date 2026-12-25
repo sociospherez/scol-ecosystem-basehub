@@ -36,7 +36,7 @@ Both endpoints require POST, an exact allowed Origin and application/json
 up to 20,000 bytes. SCOL_ORIGINS accepts comma-separated origins without
 trailing slashes. HTTP is limited to the IPv4 loopback address.
 
-* /api/enquiries accepts name, email, postcode, property, service and optional
+* /api/enquiries accepts name, email, phone, postcode, property, service and optional
   details. It returns a reference after saving the enquiry.
 * /api/newsletter accepts email and explicit boolean consent true. Repeated
   signups return the same success response and keep one record per address.
@@ -68,8 +68,7 @@ forwards Authorization. Add an upstream rate limit or identity-aware access poli
 A separate enquiry_tracking table is created on startup only when enabled.
 Existing enquiries show as New enquiry by default; status and payment are
 separate so a completed job can still await payment. The dashboard supports
-reference search, status filter, assignment and internal notes. It does not
-send emails, take payments or schedule jobs. Keep SQLite private. Back up the
+reference search, status filter, assignment and internal notes. It does not send emails, take payments or schedule jobs. Keep SQLite private. Back up the
 database and configuration before enabling, verify unauthenticated requests
 return 401 (or 404 while disabled), test with synthetic data in staging, and
 verify that the public enquiry form remains functional. Do not enable until
@@ -77,3 +76,12 @@ the owner approves authentication and deployment.
 
 Run node --test test_admin.mjs to test private access and status persistence
 using a temporary database.
+
+
+## Phone and optional WhatsApp alert
+
+Existing database files gain a nullable phone column via a non-destructive startup migration; old records show Not provided. New enquiries require name, postcode, email, phone, property and service. Phone accepts common international formatting with 7–15 digits.
+
+Optional WhatsApp owner notifications are disabled unless the private runtime environment has the Meta Cloud API token, sending phone ID, fixed owner recipient number (international digits only), approved template name, and API version configured. Use an approved template with one body text parameter (the enquiry reference), e.g. "New enquiry received: {{1}}. View your secure dashboard: https://solutionscallout.co.uk/admin/enquiries". No customer name, phone, email, postcode or details are sent. The sender must be a registered WhatsApp Business Platform number separate from the receiving account. Confirm the owner recipient and Meta template approval before enabling. Never put the token in the repository.
+
+The server commits the enquiry and (if configured) its notification queue entry in one SQLite transaction; the background worker runs independently of the HTTP response. It does not silently retry ambiguous delivery failures to avoid duplicates. The dashboard displays queued, sending, accepted by the API (not delivery confirmation), failed, or uncertain. Old enquiries are not sent when notifications are later enabled. Existing forms and QR receipts are unchanged except for the requested phone field.

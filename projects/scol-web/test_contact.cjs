@@ -9,7 +9,7 @@ function form(route) {
     const status = {};
     const values = {name: 'Sam Test', postcode: 'RM1', property: 'Home',
         service: 'Networking and connectivity', details: 'Office & kitchen',
-        'reply-email': 'sam@example.com', 'news-email': 'test@example.com'};
+        'reply-email': 'sam@example.com', phone:'07700 900123', 'news-email': 'test@example.com'};
     return {
         status, values, action: 'http://127.0.0.1:' + port + '/api/' + route,
         classList: {contains: name => name === 'scol-news' && route === 'newsletter'},
@@ -22,7 +22,7 @@ function form(route) {
     };
 }
 const enquiry = form('enquiries'), newsletter = form('newsletter');
-global.document = {querySelectorAll: () => [enquiry, newsletter]};
+global.document = {querySelectorAll: () => [enquiry, newsletter], getElementById: () => null};
 require('./assets/js/contact.js');
 async function run() {
     await Promise.all([enquiry.submit(), enquiry.submit(), newsletter.submit()]);
@@ -36,3 +36,4 @@ async function run() {
     assert.ok(!enquiry.cleared && !enquiry.busy);
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });
+

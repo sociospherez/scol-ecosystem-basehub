@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createSite, initialise } from './server.mjs';
 const origin='https://example.test', password='synthetic-only-not-a-production-credential';
 const auth='Basic '+Buffer.from('admin:'+password).toString('base64');
-const sample={name:'<script>alert(1)</script>',email:'synthetic@example.test',postcode:'RM1',property:'Home',service:'CCTV',details:'Test'};
+const sample={name:'<script>alert(1)</script>',email:'synthetic@example.test',postcode:'RM1',phone:'07700 900123',property:'Home',service:'CCTV',details:'Test'};
 test('admin disabled by default, authenticated tracking preserves enquiry and payment independently',async t=>{
     const dir=mkdtempSync(join(tmpdir(),'scol-admin-'));
     const db=join(dir,'contacts.sqlite3');initialise(db);
@@ -29,7 +29,7 @@ test('admin disabled by default, authenticated tracking preserves enquiry and pa
     assert.equal((await fetch(url(page))).status,401);
     const view=await fetch(url(page),{headers:{Authorization:auth}});
     assert.equal(view.status,200);assert.match(view.headers.get('cache-control'),/no-store/);
-    const html=await view.text();assert.ok(html.includes(reference));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>alert'));
+    const html=await view.text();assert.ok(html.includes(reference));assert.ok(html.includes(sample.phone));assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>alert'));
     const data={reference,status:'Completed',payment:'Awaiting payment',assigned:'Engineer 1',notes:'Confirmed'};
     const update=(values,headers={})=>fetch(url(page),{method:'POST',redirect:'manual',headers:{Authorization:auth,Origin:origin,'Content-Type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams(values)});
     assert.equal((await update(data,{Origin:'https://evil.test'})).status,403);
@@ -45,3 +45,4 @@ test('admin disabled by default, authenticated tracking preserves enquiry and pa
     const filtered=await fetch(url(page+'?status=Completed'),{headers:{Authorization:auth}});
     assert.match(await filtered.text(),/Awaiting payment/);
 });
+

@@ -68,7 +68,7 @@ document.querySelectorAll('#quote-form, .scol-news').forEach(form => {
         event.preventDefault();
         if (form.hasAttribute('aria-busy')) return;
         const data = newsletter ? { email: value('news-email'), consent: true } : {
-            name: value('name'), email: value('reply-email'), property: value('property'),
+            name: value('name'), email: value('reply-email'), phone: value('phone'), property: value('property'),
             postcode: value('postcode'), service: value('service'), details: value('details')
         };
         if (event.submitter?.value === 'whatsapp') {
@@ -87,7 +87,7 @@ document.querySelectorAll('#quote-form, .scol-news').forEach(form => {
                 method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
             });
             if (response.status === 400) {
-                status.textContent = 'Please check your email address and required fields.';
+                status.textContent = 'Please check your email address, phone number and required fields.';
                 return;
             }
             if (!response.ok) throw new Error();
@@ -106,3 +106,4 @@ document.querySelectorAll('#quote-form, .scol-news').forEach(form => {
         }
     });
 });
+

@@ -10,7 +10,7 @@ import { promisify } from 'node:util';
 import { settings, initialise, createSite } from './server.mjs';
 
 const origin = 'https://staging.example.com';
-const sample = {name:"O'Neil",email:'test@example.com',postcode:'RM1',property:'Home',
+const sample = {name:"O'Neil",email:'test@example.com',postcode:'RM1',phone:'07700 900123',property:'Home',
     service:'Networking and connectivity',details:'Assessment\nOffice & kitchen — Wi-Fi'};
 
 async function fixture(t) {
@@ -55,6 +55,7 @@ test('references and assessment persist after restart',async t=>{
     assert.equal(row.reference,first.reference);
     assert.equal(row.details,sample.details);
     assert.equal(row.name,sample.name);
+    assert.equal(row.phone,sample.phone);
     assert.equal(f.rows('select * from newsletter').length,0);
 });
 test('concurrent signups deduplicate, separate from enquiries',async t=>{
@@ -66,7 +67,7 @@ test('concurrent signups deduplicate, separate from enquiries',async t=>{
 });
 test('invalid submissions are rejected',async t=>{
     const f=await fixture(t);
-    for(const data of ['{',[],null,{...sample,email:'bad'},{...sample,name:' '},{...sample,details:'x'.repeat(3001)}])
+    for(const data of ['{',[],null,{...sample,email:'bad'},{...sample,phone:undefined},{...sample,phone:'abc'},{...sample,phone:'12345'},{...sample,name:' '},{...sample,details:'x'.repeat(3001)}])
         await f.request('enquiries',data,400);
     for(const consent of [false,'true',undefined]) await f.request('newsletter',{email:sample.email,consent},400);
     assert.equal(f.rows('select * from enquiries').length,0);
@@ -113,3 +114,4 @@ test('site pages and assets served without exposing private files',async t=>{
     for(const path of ['/server.mjs','/contacts.sqlite3','/API.md','/assets/email-templates/contact-form.php'])
         assert.equal((await fetch(f.base()+path)).status,404);
 });
+
