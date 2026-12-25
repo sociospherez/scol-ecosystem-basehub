@@ -16,11 +16,17 @@ document.querySelectorAll('[data-service], [data-property]').forEach(function(li
         network: ['Improve network coverage and reliability for connected devices.', 'Networking and connectivity'],
         smart: ['Simplify everyday use with compatible connected property devices.', 'Smart property technology'],
         support: ['Identify faults, recover usable equipment and plan appropriate upgrades.', 'Maintenance and support'],
+        pets: ['Check on pets remotely through compatible indoor devices; two-way audio may be available.', 'Smart property technology'],
+        family: ['Stay connected with appropriate, privacy-conscious indoor monitoring; not a substitute for supervision.', 'Smart property technology'],
+        vehicle: ['Explore driveway camera coverage or connected parking-mode equipment, subject to vehicle compatibility, power and mobile connectivity.', 'CCTV and surveillance'],
+        independent: ['Explore consent-based connected devices and alerts, not a substitute for care or emergency services.', 'Smart property technology'],
+        outdoor: ['Monitor gardens, garages or outbuildings with suitable outdoor equipment and connectivity.', 'CCTV and surveillance'],
+        doorstep: ['See visitors and parcel deliveries with compatible doorbell or entrance cameras.', 'Smart property technology'],
         unsure: ['Understand suitable options before choosing or purchasing equipment.', 'Multiple services / not sure']
     };
     const existingLabels = {none:'Starting from scratch',working:'Existing working system',faulty:'Equipment with problems',unknown:'Existing setup not known'};
     const scopeLabels = {small:'One or two areas',medium:'Several areas',large:'Whole property or multiple sites',unknown:'Scope not yet known'};
-    const goalLabels = {security:'Peace of mind',remote:'Remote access',network:'Reliable connectivity',smart:'Everyday smart technology',support:'Repair or improve equipment',unsure:'Exploring options'};
+    const goalLabels = {security:'Peace of mind',remote:'Remote access',network:'Reliable connectivity',smart:'Everyday smart technology',support:'Repair or improve equipment',pets:'Pet monitoring',family:'Family monitoring',vehicle:'Vehicle and driveway security',independent:'Independent living technology',outdoor:'Garden and garage security',doorstep:'Doorstep monitoring',unsure:'Exploring options'};
 
     function showStep(index, focus) {
         step = index;
@@ -36,13 +42,17 @@ document.querySelectorAll('[data-service], [data-property]').forEach(function(li
     }
     function makePlan() {
         const kind = selected('kind')[0], goals = selected('goal'), existing = selected('existing')[0], scope = selected('scope')[0];
+        const urgency = byId('assessment-urgency').value;
         const specific = goals.filter(goal => goal !== 'unsure');
         const benefits = (specific.length ? specific : ['unsure']).map(goal => descriptions[goal][0]);
         const services = [...new Set(specific.map(goal => descriptions[goal][1]))];
         if (existing === 'faulty' && !services.includes('Maintenance and support')) services.push('Maintenance and support');
         const service = services.length === 1 ? services[0] : 'Multiple services / not sure';
         let duration, note;
-        if (scope === 'large' || scope === 'unknown' || existing === 'unknown' || specific.length === 0) {
+        if (specific.includes('vehicle')) {
+            duration = 'Discuss the setup first';
+            note = 'Driveway cameras and in-vehicle systems have different requirements. We can discuss suitable options, including specialist fitting where needed, before estimating time.';
+        } else if (scope === 'large' || scope === 'unknown' || existing === 'unknown' || specific.length === 0) {
             duration = 'Site assessment first';
             note = 'The extent of work is not yet clear. A visit or initial discussion helps establish a realistic installation timeframe.';
         } else if (existing === 'faulty') {
@@ -62,8 +72,10 @@ document.querySelectorAll('[data-service], [data-property]').forEach(function(li
         ];
         if (existing !== 'none') prep.push('Find existing equipment details if available; do not share passwords or access codes in an enquiry.');
         if (specific.includes('security') || specific.includes('remote') || specific.includes('smart')) prep.push('Consider privacy and who should have access to recordings or connected devices.');
+        if (specific.some(goal => ['pets','family','independent','doorstep','outdoor','vehicle'].includes(goal))) prep.push('Review privacy, camera placement and who can access the system; use monitoring only with appropriate consent and safeguards.');
+        if (specific.includes('vehicle')) prep.push('Tell us whether you want driveway coverage or a connected vehicle camera. Vehicle fitting requires compatibility and power checks; availability will be confirmed.');
         if (kind === 'Business' || kind === 'Managed property') prep.push('Identify the person responsible for approvals, access and any applicable site requirements.');
-        return {kind, goals:goals.map(goal=>goalLabels[goal]),existing:existingLabels[existing],scope:scopeLabels[scope],benefits,service,duration,note,prep};
+        return {kind, goals:goals.map(goal=>goalLabels[goal]),existing:existingLabels[existing],scope:scopeLabels[scope],urgency,benefits,service,duration,note,prep};
     }
     function list(id, items) {
         const ul = byId(id);
@@ -71,7 +83,7 @@ document.querySelectorAll('[data-service], [data-property]').forEach(function(li
     }
     function showPlan() {
         plan = makePlan();
-        byId('assessment-summary').textContent = plan.kind + ' · ' + plan.existing + ' · ' + plan.scope;
+        byId('assessment-summary').textContent = plan.kind + ' · ' + plan.existing + ' · ' + plan.scope + (plan.urgency ? ' · ' + plan.urgency : '');
         list('assessment-benefits', plan.benefits);
         byId('assessment-duration').textContent = plan.duration;
         byId('assessment-duration-note').textContent = plan.note;
@@ -106,7 +118,7 @@ document.querySelectorAll('[data-service], [data-property]').forEach(function(li
         byId('property').value = plan.kind;
         byId('service').value = plan.service;
         const details = byId('details');
-        const summary = ['My preliminary assessment:', 'Priorities: ' + plan.goals.join(', '), 'Current setup: ' + plan.existing, 'Scope: ' + plan.scope, 'Indicative on-site time: ' + plan.duration + ' (to be confirmed after assessment).'].join('\n');
+        const summary = ['My preliminary assessment:', 'Priorities: ' + plan.goals.join(', '), 'Current setup: ' + plan.existing, 'Scope: ' + plan.scope, 'Appointment preference: ' + (plan.urgency || 'No preference yet'), 'Indicative on-site time: ' + plan.duration + ' (to be confirmed after assessment).'].join('\n');
         const existing = lastInserted ? details.value.replace(lastInserted, '').trim() : details.value.trim();
         details.value = existing ? existing + '\n\n' + summary : summary;
         lastInserted = summary;
