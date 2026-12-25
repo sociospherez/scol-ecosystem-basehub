@@ -21,7 +21,7 @@
             <link rel="stylesheet" href="assets/css/responsive.css"/>
             <link rel="stylesheet" href="assets/css/it-business.css" />
             <link rel="stylesheet" href="assets/css/buttons.css"/>
-            <link rel="stylesheet" href="assets/css/smart-security.css?v=usecases-20261225" />
+            <link rel="stylesheet" href="assets/css/smart-security.css?v=receipt-20261225" />
         <link rel="stylesheet" href="assets/css/appearance.css">
     <script src="assets/js/appearance.js"></script>
 </head>
@@ -252,6 +252,14 @@
 </div>
 <p class="notice">Send your enquiry here for a reference number. We use your details to respond and won’t sell them or add you to our newsletter. Choosing WhatsApp shares your details with WhatsApp when it opens. Press Send there to finish. <a href="PrivacyPo.html">Privacy policy</a></p>
 <div id="quote-status" class="status" role="status" aria-live="polite"></div>
+<div id="enquiry-receipt" class="enquiry-receipt" hidden>
+    <div class="receipt-heading"><i class="bi bi-check-circle" aria-hidden="true"></i><h4>Enquiry received</h4></div>
+    <p>Keep this reference for any follow-up with Solutions Callout.</p>
+    <strong id="receipt-reference" class="receipt-reference"></strong>
+    <canvas id="receipt-qr" role="img" aria-label="QR code containing your enquiry reference" hidden></canvas>
+    <button type="button" id="save-enquiry-qr" class="scol-action" hidden><i class="bi bi-download" aria-hidden="true"></i> Save QR receipt</button>
+    <p class="receipt-note" id="receipt-note">You can also keep a screenshot or note your reference number.</p>
+</div>
 </form></div></div>
 </div></section>
 </main>
@@ -266,7 +274,8 @@
 </form></div>
 <div class="container"><div class="row align-items-center gy-2"><div class="col-md-5"><a href="index.html" class="footer-logo d-inline-block"><img src="assets/images/Scol-business-logo-white@2x.png" alt="Solutions Callout"></a><p class="mb-0 mt-2 fs-14">Shaping tomorrow, solving today.</p></div><div class="col-md-7 text-md-end"><a class="me-3" href="index.html">Home</a><a class="me-3" href="#faq">FAQs</a><a class="me-3" href="PrivacyPo.html">Privacy policy</a><a href="#quote">Contact</a><p class="mb-0 mt-2 fs-14">&copy; <span id="year"></span> Solutions Callout Limited, United Kingdom</p></div></div></div>
 </footer>
-<script src="assets/js/contact.js"></script>
+<script src="assets/js/enquiry-qr.js"></script>
+<script src="assets/js/contact.js?v=receipt-20261225"></script>
 <div class="floating-contact" role="group" aria-label="Contact Solutions Callout">
     <a href="#assessment" title="Take the 1-minute check" aria-label="Take the 1-minute security check"><i class="bi bi-stopwatch" aria-hidden="true"></i></a>
     <a href="#quote" aria-label="Send an enquiry" title="Send an enquiry">

@@ -178,3 +178,15 @@
 .security-page .assessment-urgency select option {background:#fff;color:#252840}
 @media(max-width:575px){.security-page .usecase-card {aspect-ratio:16/7}.security-page .security-band .security-band-note{text-align:left}}
 @media(prefers-reduced-motion:reduce){.security-page .usecase-card,.security-page .usecase-card::before{transition:none;transform:none!important}}
+
+/* Confirmed enquiry receipt: printable/downloadable reference, no customer details. */
+.security-page .enquiry-receipt[hidden],.security-page .enquiry-receipt [hidden]{display:none!important}
+.security-page .enquiry-receipt{margin-top:18px;padding:20px;text-align:center;border:1px solid var(--scol-accent);border-radius:12px;background:var(--scol-tint);color:inherit}
+.security-page .receipt-heading{display:flex;justify-content:center;align-items:center;gap:8px}
+.security-page .receipt-heading i{font-size:23px;color:var(--scol-accent)}
+.security-page .receipt-heading h4{font-size:21px;line-height:1.25;font-weight:700;margin:0}
+.security-page .enquiry-receipt p{font-size:14px;line-height:1.5;margin:10px 0}
+.security-page .receipt-reference{display:block;font-family:monospace;font-size:18px;overflow-wrap:anywhere;letter-spacing:.02em}
+.security-page #receipt-qr{display:block;width:100%;max-width:250px;height:auto;margin:12px auto;padding:0;border:1px solid #dce4f0;border-radius:8px;background:#fff}
+.security-page .quote-panel #save-enquiry-qr{width:auto;max-width:100%;padding:12px 22px;margin:0 auto}
+.security-page .enquiry-receipt .receipt-note{font-size:12px;margin-bottom:0}
