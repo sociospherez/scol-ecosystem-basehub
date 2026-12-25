@@ -153,3 +153,50 @@
 }
 #quote, .security-page .service-block {scroll-margin-top:94px}
 @media(max-width:767px){footer .container {padding-bottom:104px}}
+
+/* Compact customer-use-case photography; existing site themes and service cards remain intact. */
+.security-page .security-band .security-band-note {font-size:12px;line-height:1.4;text-align:center;margin:4px 0 0;color:inherit;opacity:.8}
+.security-page .usecase-grid .usecase-card {position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;aspect-ratio:16/7;min-height:104px;padding:16px 19px;overflow:hidden;border-radius:12px;background:#252840;color:#fff;text-decoration:none;box-shadow:0 5px 15px #25284016;transition:box-shadow .2s,transform .2s}
+.security-page .usecase-card::before {content:"";position:absolute;inset:0;z-index:-2;background-image:url('../images/usecase-photography.webp');background-size:300% 300%;background-position:var(--usecase-position);background-repeat:no-repeat;transition:transform .3s}
+.security-page .usecase-card::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#111525ed 0%,#11152580 35%,#1115250d 75%)}
+.security-page .usecase-card span {font-size:clamp(16px,1.65vw,22px);font-weight:700;line-height:1.2;text-shadow:0 1px 6px #0008}
+.security-page .usecase-card i {font-size:20px;flex-shrink:0;line-height:1.2}
+.security-page .usecase-card:hover,.security-page .usecase-card:focus-visible {color:#fff;box-shadow:0 10px 28px #25284033;transform:translateY(-2px)}
+.security-page .usecase-card:hover::before,.security-page .usecase-card:focus-visible::before {transform:scale(1.04)}
+.security-page .usecase-home {--usecase-position:0% 0%}
+.security-page .usecase-pets {--usecase-position:50% 0%}
+.security-page .usecase-family {--usecase-position:100% 0%}
+.security-page .usecase-vehicle {--usecase-position:0% 50%}
+.security-page .usecase-business {--usecase-position:50% 50%}
+.security-page .usecase-independent {--usecase-position:100% 50%}
+.security-page .usecase-garden {--usecase-position:0% 100%}
+.security-page .usecase-doorstep {--usecase-position:50% 100%}
+.security-page .usecase-away {--usecase-position:100% 100%}
+.security-page .assessment-urgency {margin-top:20px}
+.security-page .assessment-urgency label {display:block;font-weight:700;margin-bottom:5px}
+.security-page .assessment-urgency select {width:100%;padding:10px 12px;border:1px solid #a8b5cc;border-radius:6px;background:transparent;color:inherit;margin-bottom:6px}
+.security-page .assessment-urgency select option {background:#fff;color:#252840}
+@media(max-width:575px){.security-page .usecase-card {aspect-ratio:16/7}.security-page .security-band .security-band-note{text-align:left}}
+@media(prefers-reduced-motion:reduce){.security-page .usecase-card,.security-page .usecase-card::before{transition:none;transform:none!important}}
+
+/* Confirmed enquiry receipt: printable/downloadable reference, no customer details. */
+.security-page .enquiry-receipt[hidden],.security-page .enquiry-receipt [hidden]{display:none!important}
+.security-page .enquiry-receipt{margin-top:18px;padding:20px;text-align:center;border:1px solid var(--scol-accent);border-radius:12px;background:var(--scol-tint);color:inherit}
+.security-page .receipt-heading{display:flex;justify-content:center;align-items:center;gap:8px}
+.security-page .receipt-heading i{font-size:23px;color:var(--scol-accent)}
+.security-page .receipt-heading h4{font-size:21px;line-height:1.25;font-weight:700;margin:0}
+.security-page .enquiry-receipt p{font-size:14px;line-height:1.5;margin:10px 0}
+.security-page .receipt-reference{display:block;font-family:monospace;font-size:18px;overflow-wrap:anywhere;letter-spacing:.02em}
+.security-page #receipt-qr{display:block;width:100%;max-width:250px;height:auto;margin:12px auto;padding:0;border:1px solid #dce4f0;border-radius:8px;background:#fff}
+.security-page .quote-panel #save-enquiry-qr{width:auto;max-width:100%;padding:12px 22px;margin:0 auto}
+.security-page .enquiry-receipt .receipt-note{font-size:12px;margin-bottom:0}
+
+/* Time-aware callout notice; informational only, never a booking widget. */
+.security-page .security-band .same-day-benefit{align-items:center}
+.security-page .same-day-content{display:flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1.3;min-width:0}
+.security-page .same-day-title{font-weight:700}
+.security-page .same-day-status{font-size:12px;font-weight:500;color:inherit}
+.security-page .same-day-countdown{font-size:12px;line-height:1.3;display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;color:var(--scol-accent);background:var(--scol-tint);font-weight:700;font-variant-numeric:tabular-nums}
+.security-page .same-day-countdown[hidden]{display:none!important}
+.security-page .same-day-content a{display:inline-flex;align-items:center;gap:5px;color:var(--scol-accent);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.security-page .same-day-content a i{font-size:13px}
