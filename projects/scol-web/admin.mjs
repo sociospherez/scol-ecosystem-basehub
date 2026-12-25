@@ -24,6 +24,7 @@ export function createAdmin({db,origins,adminHash}) {
             notes TEXT NOT NULL DEFAULT '', updated TEXT DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY(reference) REFERENCES enquiries(reference))`);} finally {conn.close();}
     }
+    let failed=0, windowStarted=0;
     return async (req,res) => {
         const url = new URL(req.url,'http://127.0.0.1');
         if (url.pathname !== path && url.pathname !== path+'/') return false;
@@ -39,6 +40,11 @@ export function createAdmin({db,origins,adminHash}) {
         if(typeof auth==='string' && auth.length<1024 && auth.startsWith('Basic '))
             credentials=Buffer.from(auth.slice(6),'base64').toString('utf8');
         if (!credentials.startsWith('admin:') || !timingSafeEqual(hash(credentials.slice(6)),expected)) {
+            // ARR is local, so do not trust forwarded client addresses. Throttle
+            // failed credentials globally without blocking the valid owner.
+            const now=Date.now();
+            if(now-windowStarted>=60000){windowStarted=now;failed=0;}
+            if(++failed>10){res.setHeader('Retry-After',String(Math.max(1,Math.ceil((windowStarted+60000-now)/1000))));return end(429,'Too many unsuccessful login attempts. Try again shortly.');}
             res.setHeader('WWW-Authenticate','Basic realm="Solutions Callout staff", charset="UTF-8"');
             return end(401,'Staff login required.');
         }

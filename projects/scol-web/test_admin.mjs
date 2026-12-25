@@ -40,6 +40,8 @@ test('admin disabled by default, authenticated tracking preserves enquiry and pa
     await stop();await start(adminHash);
     const conn=new DatabaseSync(db,{readOnly:true});
     try{assert.equal(conn.prepare('SELECT status FROM enquiry_tracking').get().status,'Completed');assert.equal(conn.prepare('SELECT payment FROM enquiry_tracking').get().payment,'Awaiting payment');assert.equal(conn.prepare('SELECT name FROM enquiries').get().name,sample.name);}finally{conn.close();}
+    for(let i=0;i<10;i++) assert.equal((await fetch(url(page))).status,401);
+    assert.equal((await fetch(url(page))).status,429);
     const filtered=await fetch(url(page+'?status=Completed'),{headers:{Authorization:auth}});
     assert.match(await filtered.text(),/Awaiting payment/);
 });

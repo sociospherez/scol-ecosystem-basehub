@@ -62,9 +62,8 @@ in the owner's password manager, and configure only its digest in the private
 server environment; never commit credentials. Do not use a memorable password.
 The browser uses HTTPS Basic authentication. This is a single-owner account,
 not multi-user identity management; browser credentials may persist until the
-browser session is closed. For production use, add an upstream rate limit or
-identity-aware access policy, verify HTTPS end to end and verify that IIS ARR
-forwards Authorization. Never enable it on a public HTTP endpoint.
+browser session is closed. Failed authentication attempts are throttled (ten per minute, global), and valid owner credentials remain usable. For production use, verify HTTPS end to end and that IIS ARR
+forwards Authorization. Add an upstream rate limit or identity-aware access policy if the dashboard is expanded to more users. Never enable it on a public HTTP endpoint.
 
 A separate enquiry_tracking table is created on startup only when enabled.
 Existing enquiries show as New enquiry by default; status and payment are
