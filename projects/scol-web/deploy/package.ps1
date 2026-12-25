@@ -19,4 +19,5 @@ foreach ($folder in 'css','js','images','fonts','webfonts') {
         Copy-Item -LiteralPath $_.FullName -Destination $dest
     }
 }
-Copy-Item -LiteralPath (Join-Path $source 'server.mjs'),(Join-Path $PSScriptRoot 'live.env.example') -Destination $api.FullName
+Copy-Item -LiteralPath (Join-Path $source 'server.mjs'),(Join-Path $source 'admin.mjs'),(Join-Path $PSScriptRoot 'live.env.example') -Destination $api.FullName
+

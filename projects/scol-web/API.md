@@ -15,8 +15,7 @@ node server.mjs
 Open http://127.0.0.1:8770/ on the same machine. Use synthetic data.
 Initialise only when provisioning storage. Normal startup requires an existing
 database. Keep it outside the repository and IIS web root. Never point a test
-instance at live data. The schema supports fresh storage and does not migrate
-existing records.
+instance at live data. The public schema supports fresh storage; the optional dashboard adds a separate tracking table without changing enquiry records.
 
 ## Private IIS staging
 
@@ -42,7 +41,7 @@ trailing slashes. HTTP is limited to the IPv4 loopback address.
 * /api/newsletter accepts email and explicit boolean consent true. Repeated
   signups return the same success response and keep one record per address.
 
-The server sends no mail and exposes no list or lookup endpoint. WhatsApp
+The server sends no mail. The optional staff dashboard below is disabled by default; no public list or lookup endpoint is exposed. WhatsApp
 opens separately. The tests run actual form handlers with a simulated document.
 Running node test_contact.cjs 8770 http://127.0.0.1:8770 writes synthetic
 data to the running preview.
@@ -51,3 +50,30 @@ Before public release, review database permissions, backup and restore,
 retention, unsubscribe handling, staff access, abuse controls and HTTPS origins.
 Local Service is shared by other Windows services. Use a dedicated identity
 for live customer data.
+
+
+
+## Staff enquiry dashboard (optional)
+
+The server exposes /admin/enquiries only if SCOL_ADMIN_PASSWORD_SHA256 is
+set to a 64-character hexadecimal SHA-256 digest. The username is admin.
+Generate a random 32-byte password (e.g. with a password manager), store it
+in the owner's password manager, and configure only its digest in the private
+server environment; never commit credentials. Do not use a memorable password.
+The browser uses HTTPS Basic authentication. This is a single-owner account,
+not multi-user identity management; browser credentials may persist until the
+browser session is closed. Failed authentication attempts are throttled (ten per minute, global), and valid owner credentials remain usable. For production use, verify HTTPS end to end and that IIS ARR
+forwards Authorization. Add an upstream rate limit or identity-aware access policy if the dashboard is expanded to more users. Never enable it on a public HTTP endpoint.
+
+A separate enquiry_tracking table is created on startup only when enabled.
+Existing enquiries show as New enquiry by default; status and payment are
+separate so a completed job can still await payment. The dashboard supports
+reference search, status filter, assignment and internal notes. It does not
+send emails, take payments or schedule jobs. Keep SQLite private. Back up the
+database and configuration before enabling, verify unauthenticated requests
+return 401 (or 404 while disabled), test with synthetic data in staging, and
+verify that the public enquiry form remains functional. Do not enable until
+the owner approves authentication and deployment.
+
+Run node --test test_admin.mjs to test private access and status persistence
+using a temporary database.
