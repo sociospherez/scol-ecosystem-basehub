@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { createAdmin } from './admin.mjs';
 import { notificationConfig, migrate, enqueue, createNotifier } from './whatsapp.mjs';
+import { pushConfig, migratePush, enqueuePush, createPushNotifier } from './push.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs';
@@ -32,7 +33,7 @@ export function settings(env) {
             !(url.protocol === 'https:' || (url.protocol === 'http:' && url.hostname === '127.0.0.1')))
             throw Error('Expected an exact HTTPS or local loopback origin');
     }
-    return {db, port, origins, adminHash:env.SCOL_ADMIN_PASSWORD_SHA256, whatsapp:notificationConfig(env)};
+    return {db, port, origins, adminHash:env.SCOL_ADMIN_PASSWORD_SHA256, whatsapp:notificationConfig(env), push:pushConfig(env)};
 }
 
 export function initialise(path) {
@@ -48,6 +49,7 @@ export function initialise(path) {
           COMMIT;`);
     } finally { db.close(); }
     migrate(path);
+    migratePush(path);
 }
 
 function fields(data, newsletter) {
@@ -64,7 +66,7 @@ function fields(data, newsletter) {
     return [...values,details.trim(),phone];
 }
 
-function save(path, values, newsletter, whatsapp) {
+function save(path, values, newsletter, whatsapp, push) {
     if (!existsSync(path)) throw Error('Storage offline');
     const db = new DatabaseSync(path);
     try {
@@ -79,6 +81,7 @@ function save(path, values, newsletter, whatsapp) {
         db.prepare('INSERT INTO enquiries(reference,name,email,postcode,property,service,details,phone) VALUES (?,?,?,?,?,?,?,?)')
             .run(reference,...values);
         if (whatsapp) enqueue(db,reference);
+        if (push) enqueuePush(db,reference,push);
         db.exec('COMMIT');
         return {reference};
     } finally { db.close(); }
@@ -100,11 +103,13 @@ function staticFile(path, res) {
     } catch { return false; }
 }
 
-export function createSite({db,origins,adminHash,whatsapp,notificationWorker=true}) {
+export function createSite({db,origins,adminHash,whatsapp,push,notificationWorker=true}) {
     if (!existsSync(db)) throw Error('Missing database. Run --init explicitly.');
     migrate(db);
+    migratePush(db);
     const notifier=createNotifier(db,notificationWorker?whatsapp:null);
-    const admin = createAdmin({db,origins,adminHash});
+    const pushNotifier=createPushNotifier(db,notificationWorker?push:null);
+    const admin = createAdmin({db,origins,adminHash,push});
     const server = createServer({requestTimeout:15000}, async (req,res) => {
         const path = req.url.split('?')[0];
         res.setHeader('X-Content-Type-Options','nosniff');
@@ -141,11 +146,11 @@ export function createSite({db,origins,adminHash,whatsapp,notificationWorker=tru
             values = fields(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks))),newsletter);
         } catch { return reply(400); }
         if (!values) return reply(400);
-        try { reply(200,save(db,values,newsletter,whatsapp)); }
+        try { reply(200,save(db,values,newsletter,whatsapp,push)); }
         catch { reply(503); }
     });
-    server.once('listening',()=>notifier.start());
-    server.once('close',()=>notifier.stop());
+    server.once('listening',()=>{notifier.start();pushNotifier.start();});
+    server.once('close',()=>{notifier.stop();pushNotifier.stop();});
     return server;
 }
 
@@ -154,5 +159,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (process.argv.includes('--init')) initialise(config.db);
     else createSite(config).listen(config.port,'127.0.0.1');
 }
+
 
 

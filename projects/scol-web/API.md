@@ -85,3 +85,23 @@ Existing database files gain a nullable phone column via a non-destructive start
 Optional WhatsApp owner notifications are disabled unless the private runtime environment has the Meta Cloud API token, sending phone ID, fixed owner recipient number (international digits only), approved template name, and API version configured. Use an approved template with one body text parameter (the enquiry reference), e.g. "New enquiry received: {{1}}. View your secure dashboard: https://solutionscallout.co.uk/admin/enquiries". No customer name, phone, email, postcode or details are sent. The sender must be a registered WhatsApp Business Platform number separate from the receiving account. Confirm the owner recipient and Meta template approval before enabling. Never put the token in the repository.
 
 The server commits the enquiry and (if configured) its notification queue entry in one SQLite transaction; the background worker runs independently of the HTTP response. It does not silently retry ambiguous delivery failures to avoid duplicates. The dashboard displays queued, sending, accepted by the API (not delivery confirmation), failed, or uncertain. Old enquiries are not sent when notifications are later enabled. Existing forms and QR receipts are unchanged except for the requested phone field.
+
+
+## Optional mobile push alerts (ntfy)
+
+With SCOL_PUSH_TOPIC set to scol- followed by 48 random lowercase hex digits,
+the backend queues one generic alert for each new enquiry. SCOL_PUSH_DAILY_LIMIT
+defaults to 100 per UTC day (valid range 1–200); enquiries always continue to be
+saved. The worker sends to ntfy.sh and shows accepted, failed, uncertain or
+limited state in the authenticated dashboard. Accepted means ntfy accepted the
+publish request, not confirmed handset delivery. No references, names, numbers,
+addresses or other customer content are included. The notification links to the
+authenticated dashboard. The topic is unlisted and unguessable but the free
+hosted service does not authenticate access to it: keep it secret and rotate if
+disclosed. ntfy may retain generic alerts temporarily, impose rate limits or
+experience outages; the dashboard is the source of truth. No account needed.
+Keep the topic in the restricted server environment only. The admin dashboard
+shows the subscription instructions after authentication. WhatsApp remains a
+separate optional future integration and is not enabled by this feature.
+
+Run node --test test_push.mjs to verify queue behaviour with mocked delivery.
