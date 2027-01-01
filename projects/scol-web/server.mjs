@@ -118,7 +118,7 @@ export function createSite({db,origins,adminHash,whatsapp,push,notificationWorke
             res.writeHead(status, {'Content-Type':'application/json'});
             res.end(JSON.stringify(body));
         }
-        if (path === '/admin/enquiries' || path === '/admin/enquiries/') {
+        if (/^\/admin\/(enquiries|intelligence)\/?$/.test(path)) {
             try { await admin(req,res); } catch { if (!res.headersSent) reply(503); else res.end(); }
             return;
         }
