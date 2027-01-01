@@ -55,7 +55,7 @@ for live customer data.
 
 ## Staff enquiry dashboard (optional)
 
-The server exposes /admin/enquiries only if SCOL_ADMIN_PASSWORD_SHA256 is
+The server exposes /admin/enquiries and /admin/intelligence only if SCOL_ADMIN_PASSWORD_SHA256 is
 set to a 64-character hexadecimal SHA-256 digest. The username is admin.
 Generate a random 32-byte password (e.g. with a password manager), store it
 in the owner's password manager, and configure only its digest in the private
@@ -77,6 +77,31 @@ the owner approves authentication and deployment.
 Run node --test test_admin.mjs to test private access and status persistence
 using a temporary database.
 
+
+## Community security intelligence (staff-only)
+
+Open /admin/intelligence from the Enquiries page. It shares the same staff
+credentials, HTTPS-only IIS routing, authentication throttle and no-store
+headers. The deployment packaging script copies intelligence.html into the
+private API directory, not the public web root. Deploy the updated web.config,
+server.mjs, admin.mjs and intelligence.html together, then restart the API.
+No new database tables or credentials are needed.
+
+The dashboard includes a six-month snapshot from Police.uk (May–October 2026)
+and generalised ONS December 2025 district boundaries, including a separate
+St Edward's ward focus within Havering. Refresh checks the latest published
+month and downloads public burglary and vehicle-crime records directly to the
+staff browser; no staff credentials are sent to Police.uk. Only aggregate
+district/month/category counts persist in browser storage or CSV exports.
+No individual incidents, victim names, or details from the enquiry database
+are displayed. The refresh needs internet access to https://data.police.uk;
+if requests fail, matching cached months remain available and missing data
+is marked. Counts are approximate, not population-adjusted risk measures.
+
+After deployment verify HTTPS, unauthenticated access (401, or 404 if disabled),
+authenticated Enquiries and Intelligence navigation, export and refresh.
+Run `node --test test_admin.mjs` to verify shared authentication, private
+routing and read-only Intelligence access.
 
 ## Phone and optional WhatsApp alert
 
